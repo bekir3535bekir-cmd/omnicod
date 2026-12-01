@@ -642,7 +642,7 @@ export const Ajanda = ({ data: fullData, setData, role, plan, setActive, staffId
           </button>
           <div style={{ display:"flex", gap:10 }}>
             {isAdmin && <GoldButton label="Randevuyu Kopyala" icon="copy" onClick={()=>copyAppointment(detail)} full variant="outline"/>}
-            {isAdmin && <GoldButton label="Sil" icon="trash" onClick={()=>del(detail.id)} full variant="danger"/>}
+            {isAdmin && <GoldButton label="Sil" icon="trash" onClick={()=>{ if(confirm(`${detail.clientName} randevusu silinsin mi? Bu işlem geri alınamaz.`)) del(detail.id); }} full variant="danger"/>}
           </div>
         </BottomSheet>
       )}

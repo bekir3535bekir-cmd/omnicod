@@ -893,7 +893,7 @@ ${getStudioInfo().unvan || "Bizi"} tercih ettiğiniz için teşekkür ederiz. Si
                         width:30, height:30, display:"flex", alignItems:"center", justifyContent:"center" }}>
                       <Ic n="edit" s={13} c={T.text2}/>
                     </button>
-                    <button aria-label="Sil" onClick={()=>deletePayment(p)}
+                    <button aria-label="Sil" onClick={()=>{ if(confirm(`${fmt(Number(p.amount)||0)} tutarındaki ödeme kaydı silinsin mi?`)) deletePayment(p); }}
                       style={{ background:T.red+"1A", border:`1px solid ${T.red}33`, borderRadius:8,
                         width:30, height:30, display:"flex", alignItems:"center", justifyContent:"center" }}>
                       <Ic n="trash" s={13} c={T.redL}/>

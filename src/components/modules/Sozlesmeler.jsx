@@ -166,7 +166,7 @@ export const Sozlesmeler = ({ data, setData, role }) => {
           </div>
           {isAdmin && (
             <GoldButton label="Sözleşmeyi Sil" icon="trash" variant="danger" full
-              onClick={()=>{ sb.delete("contracts", detail.id).catch(()=>{}); setData(p=>({...p, contracts:p.contracts.filter(c=>c.id!==detail.id)})); setDetailId(null); }}
+              onClick={()=>{ if(!confirm("Bu sözleşme silinsin mi? Bu işlem geri alınamaz.")) return; sb.delete("contracts", detail.id).catch(()=>{}); setData(p=>({...p, contracts:p.contracts.filter(c=>c.id!==detail.id)})); setDetailId(null); }}
               style={{ marginTop:12 }}/>
           )}
         </BottomSheet>

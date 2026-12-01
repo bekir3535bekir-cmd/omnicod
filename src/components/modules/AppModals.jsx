@@ -972,7 +972,7 @@ export const NotDefteri = ({ data, setData, role }) => {
                         borderRadius:8, padding:"6px 12px", fontSize:12, color:T.text2 }}>
                       Düzenle
                     </button>
-                    <button onClick={()=>deleteNote(n.id)}
+                    <button onClick={()=>{ if(confirm("Bu not silinsin mi?")) deleteNote(n.id); }}
                       style={{ background:T.red+"1A", border:`1px solid ${T.red}33`,
                         borderRadius:8, padding:"6px 12px", fontSize:12, color:T.redL }}>
                       Sil

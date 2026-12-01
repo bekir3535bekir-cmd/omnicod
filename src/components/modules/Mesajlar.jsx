@@ -105,7 +105,7 @@ export const Mesajlar = ({ data, setData, role }) => {
           <div style={{ fontSize:11, color:T.text3 }}>{data.clients.find(c=>c.id===sel.clientId)?.package||"Müşteri"}</div>
         </div>
         {isAdmin && (
-          <button onClick={()=>deleteConvo(sel.id)} style={{ background:T.red+"1A", border:`1px solid ${T.red}33`, borderRadius:10, width:36, height:36, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
+          <button aria-label="Sil" onClick={()=>{ if(confirm("Bu yazışma kaydı silinsin mi?")) deleteConvo(sel.id); }} style={{ background:T.red+"1A", border:`1px solid ${T.red}33`, borderRadius:10, width:36, height:36, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
             <Ic n="trash" s={16} c={T.redL}/>
           </button>
         )}

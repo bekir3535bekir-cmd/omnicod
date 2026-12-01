@@ -295,7 +295,7 @@ export const Teklif = ({ data, setData, role }) => {
           <GoldButton label="WhatsApp ile Gönder" icon="send" onClick={()=>sendWA(detail)} full/>
           {isAdmin && (
             <GoldButton label="Teklifi Sil" icon="trash" variant="danger" full
-              onClick={()=>{ sb.delete("quotes", detail.id).catch(()=>{}); setData(p=>({...p, quotes:p.quotes.filter(q=>q.id!==detail.id)})); setDetailId(null); }}
+              onClick={()=>{ if(!confirm("Bu teklif silinsin mi? Bu işlem geri alınamaz.")) return; sb.delete("quotes", detail.id).catch(()=>{}); setData(p=>({...p, quotes:p.quotes.filter(q=>q.id!==detail.id)})); setDetailId(null); }}
               style={{ marginTop:8 }}/>
           )}
         </BottomSheet>

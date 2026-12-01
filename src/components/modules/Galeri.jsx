@@ -73,7 +73,7 @@ export const Galeri = ({ data, setData, role }) => {
           <Pill label={sel.category}/>
           {isAdmin && (
             <GoldButton label="Fotoğrafı Sil" icon="trash" variant="danger" full
-              onClick={()=>{ sb.delete("gallery", sel.id).catch(()=>{}); setData(p=>({...p, gallery:p.gallery.filter(g=>g.id!==sel.id)})); setSel(null); }}
+              onClick={()=>{ if(!confirm("Bu fotoğraf portföyden silinsin mi? Bu işlem geri alınamaz.")) return; sb.delete("gallery", sel.id).catch(()=>{}); setData(p=>({...p, gallery:p.gallery.filter(g=>g.id!==sel.id)})); setSel(null); }}
               style={{ marginTop:14 }}/>
           )}
         </BottomSheet>

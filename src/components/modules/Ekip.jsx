@@ -367,7 +367,7 @@ export const Ekip = ({ data, setData, role, plan, setActive }) => {
                               borderRadius:10, padding:"7px", fontSize:12, fontWeight:600, color:T.goldL }}>
                             Düzenle
                           </button>
-                          <button onClick={()=>delShift(s.id)}
+                          <button onClick={()=>{ if(confirm("Bu vardiya silinsin mi?")) delShift(s.id); }}
                             style={{ flex:1, background:T.red+"1A", border:`1px solid ${T.red}33`,
                               borderRadius:10, padding:"7px", fontSize:12, fontWeight:600, color:T.redL }}>
                             Sil

@@ -70,7 +70,7 @@ export const Hatirlaticilar = ({ data, setData, role }) => {
                     <div style={{ display:"flex", gap:6, flexShrink:0 }}>
                       <button onClick={()=>toggle(r.id)} style={{ background:T.green+"1A", border:`1px solid ${T.green}33`,
                         borderRadius:8, padding:"7px 10px", fontSize:12, fontWeight:700, color:T.greenL }}>✓</button>
-                      <button onClick={()=>del(r.id)} style={{ background:T.red+"1A", border:`1px solid ${T.red}33`,
+                      <button onClick={()=>{ if(confirm(`"${r.title}" hatırlatıcısı silinsin mi?`)) del(r.id); }} style={{ background:T.red+"1A", border:`1px solid ${T.red}33`,
                         borderRadius:8, padding:"7px 10px", fontSize:12, fontWeight:700, color:T.redL }}>✕</button>
                     </div>
                   </div>
@@ -85,7 +85,7 @@ export const Hatirlaticilar = ({ data, setData, role }) => {
                     borderBottom:`1px solid ${T.border}`, opacity:0.4 }}>
                     <Ic n="check" s={16} c={T.green}/>
                     <span style={{ fontSize:14, textDecoration:"line-through", color:T.text2, flex:1 }}>{r.title}</span>
-                    {isAdmin && <button onClick={()=>del(r.id)}><Ic n="trash" s={15} c={T.text3}/></button>}
+                    {isAdmin && <button onClick={()=>{ if(confirm(`"${r.title}" hatırlatıcısı silinsin mi?`)) del(r.id); }}><Ic n="trash" s={15} c={T.text3}/></button>}
                   </div>
                 ))}
               </div>
