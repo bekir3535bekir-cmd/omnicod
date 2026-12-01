@@ -308,6 +308,24 @@ export const Musteriler = ({ data, setData, role, plan, setActive, initialClient
         triggerTime: "09:00", daysBefore: 7, done: false, recurring: true
       });
     }
+    // Otomatik ajanda randevusu — tarih olmasa bile oluştur.
+    // Tek nesne: hem ekrana hem veritabanına AYNI kimlikle yazılır (ayrı uid() çift kayıt üretiyordu).
+    const newAppointment = {
+      id: uid(),
+      clientName: clientName,
+      clientId: newClientId,
+      date: form.date || "",
+      extraDates: form.extraDates||[],
+      time: "",
+      location: "",
+      type: form.type || "Düğün",
+      package: form.package || "Bronz Paket",
+      notes: form.notes || "",
+      reminderDays: 3,
+      status: form.date ? "onaylı" : "bekliyor",
+      totalAmount: String(totalAmt),
+      kapora: String(kaporaAmt),
+    };
     setData(p => {
       const newClient = {
         ...form, id: newClientId,
@@ -317,23 +335,6 @@ export const Musteriler = ({ data, setData, role, plan, setActive, initialClient
         paid: kaporaAmt,
         payments: kaporaPayment,
         process: initProcess()
-      };
-      // Otomatik ajanda randevusu — tarih olmasa bile oluştur
-      const newAppointment = {
-        id: uid(),
-        clientName: clientName,
-        clientId: newClientId,
-        date: form.date || "",
-        extraDates: form.extraDates||[],
-        time: "",
-        location: "",
-        type: form.type || "Düğün",
-        package: form.package || "Bronz Paket",
-        notes: form.notes || "",
-        reminderDays: 3,
-        status: form.date ? "onaylı" : "bekliyor",
-        totalAmount: String(totalAmt),
-        kapora: String(kaporaAmt),
       };
       return {
         ...p,
@@ -354,15 +355,7 @@ export const Musteriler = ({ data, setData, role, plan, setActive, initialClient
       process: initProcess()
     };
     sb.upsert("clients", toDB.clients(newClientObj)).catch(e=>console.error("Client kayıt hatası:",e));
-    const newAptObj = {
-      id: uid(), clientName: clientName, clientId: newClientId,
-      date: form.date||"", extraDates: form.extraDates||[], time:"", location:"",
-      type: form.type||"Düğün", package: form.package||"Bronz Paket",
-      notes: form.notes||"", reminderDays:3,
-      status: form.date?"onaylı":"bekliyor",
-      totalAmount: String(totalAmt), kapora: String(kaporaAmt),
-    };
-    sb.upsert("appointments", toDB.appointments(newAptObj)).catch(e=>console.error("Randevu kayıt hatası:",e));
+    sb.upsert("appointments", toDB.appointments(newAppointment)).catch(e=>console.error("Randevu kayıt hatası:",e));
     if(kaporaIncome) sb.upsert("incomes", toDB.incomes(kaporaIncome)).catch(()=>{});
     anniversaryReminders.forEach(r => sb.upsert("reminders", toDB.reminders(r)).catch(()=>{}));
     // Modal kapat + bildirim
