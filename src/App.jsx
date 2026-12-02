@@ -545,6 +545,7 @@ export default function App() {
   const NAV = isAdminRole ? [
     {id:"dashboard", icon:"home",     label:"Ana Sayfa"},
     {id:"ajanda",    icon:"calendar", label:"Ajanda"},
+    {id:"sesliasistan", icon:"mic",   label:"Sesli", center:true},
     {id:"muhasebe",  icon:"money",    label:"Muhasebe"},
     {id:"more",      icon:"more",     label:"Devamı"},
   ] : [
@@ -827,6 +828,19 @@ export default function App() {
           <div style={{ display:"flex", padding:"4px 8px 0" }}>
             {NAV.map(n=>{
               const isOn = active===n.id||(n.id==="more"&&isSubScreen);
+              // Ortadaki sesli randevu: yuvarlak, menüden yukarı taşan vurgulu düğme
+              if (n.center) return (
+                <button key={n.id} aria-label="Sesli randevu" onClick={()=>{ if (active !== n.id) haptic.selection(); setActive(n.id); }}
+                  style={{ flex:1, display:"flex", flexDirection:"column", alignItems:"center", gap:4, padding:"0 0 6px",
+                    background:"transparent", border:"none", cursor:"pointer", position:"relative" }}>
+                  <span style={{ width:54, height:54, marginTop:-22, borderRadius:99, display:"flex", alignItems:"center", justifyContent:"center",
+                    background:T.gold, boxShadow: isOn ? `0 0 0 4px ${T.gold}40, 0 6px 18px rgba(0,0,0,0.45)` : "0 6px 18px rgba(0,0,0,0.45)",
+                    border:`3px solid ${T.bg}` }}>
+                    <Ic n="mic" s={22} c={T.onAccent || "#FFFFFF"}/>
+                  </span>
+                  <span style={{ fontSize:11, fontWeight:isOn?700:500, color:isOn?(T.flat?T.text:T.goldL):T.text3, letterSpacing:"0.2px" }}>{n.label}</span>
+                </button>
+              );
               return (
                 <button key={n.id} onClick={()=>{ if (active !== n.id) haptic.selection(); setActive(n.id); }}
                   style={{ flex:1, display:"flex", flexDirection:"column", alignItems:"center",

@@ -21,7 +21,7 @@ export const getModules = () => ({
   portal:       { icon:"eye",      color:"#C94C9F",label:"Müşteri Portalı",     desc:"Fotoğraf seçim sistemi",                       admin:true },
   galeri:       { icon:"image",    color:T.green,  label:"Portföy Galerisi",    desc:"Fotoğraf arşivi ve kategoriler" },
   ekip:         { icon:"team",     color:"#C94C9F",label:"Ekip & Shift",        desc:"Personel ve görev planı" },
-  isasistani:   { icon:"zap",      color:T.goldL,  label:"İş Asistanı",         desc:"Otomasyonlar, alarmlar, arşiv",                admin:true },
+  isasistani:   { icon:"zap",      color:T.goldL,  label:"İş Asistanı",         desc:"Haftalık takip, alarmlar, arşiv",                admin:true },
   notdefteri:   { icon:"notebook", color:T.gold,   label:"Not Defteri",         desc:"Hızlı ve etiketli notlar",                     admin:true },
   altinsaat:    { icon:"sun",      color:T.goldL,  label:"Altın Saat & Işık",   desc:"Dış çekim gün batımı ve ters ışık hesaplayıcı" },
   pozrehberi:   { icon:"pose",     color:T.gold,   label:"Poz Rehberi",         desc:"Görsel pozlar ve çifte komut rehberi" },
