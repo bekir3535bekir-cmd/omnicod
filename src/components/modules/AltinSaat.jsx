@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
+import { getKonum, setKonum, cihazKonumu, konumAra } from "../../services/konum";
 import { T } from "../../constants/theme";
 import { Ic } from "../../constants/icons";
 import { Card, Pill, PageHeader, GoldButton } from "../common";
@@ -79,14 +80,92 @@ export const calculateSunTimes = (date, lat, lon) => {
   };
 };
 
+// Konum seçici: cihaz konumu, şehir/ilçe arama ve sık kullanılan şehirler
+export const KonumSecici = ({ value, onSelect }) => {
+  const [q, setQ] = useState("");
+  const [sonuc, setSonuc] = useState([]);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState(null);
+  const [acik, setAcik] = useState(!value);
+
+  useEffect(() => {
+    if (q.trim().length < 2) { setSonuc([]); return; }
+    const t = setTimeout(() => { konumAra(q).then(setSonuc); }, 400);
+    return () => clearTimeout(t);
+  }, [q]);
+
+  const sec = (k) => { setKonum(k); onSelect(k); setAcik(false); setQ(""); setSonuc([]); setMsg(null); };
+  const cihaz = async () => {
+    setBusy(true); setMsg(null);
+    const r = await cihazKonumu();
+    setBusy(false);
+    if (r.ok) sec(r.konum); else setMsg(r.message);
+  };
+  const inp = { width: "100%", background: "rgba(255,255,255,0.06)", border: `1px solid ${T.border}`, color: T.text,
+    borderRadius: 12, padding: "10px 12px", fontSize: 14, outline: "none", boxSizing: "border-box" };
+
+  if (!acik && value) return (
+    <button onClick={() => setAcik(true)} style={{ ...inp, display: "flex", alignItems: "center", gap: 8, textAlign: "left", cursor: "pointer", minHeight: 44 }}>
+      <Ic n="pin" s={15} c={T.goldL}/>
+      <span style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{value.name}</span>
+      <span style={{ fontSize: 12, color: T.text3 }}>Değiştir</span>
+    </button>
+  );
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      <button onClick={cihaz} disabled={busy} style={{ ...inp, display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
+        background: T.gold, color: T.onAccent || "#fff", border: "none", fontWeight: 600, cursor: busy ? "default" : "pointer", minHeight: 44 }}>
+        <Ic n="pin" s={15} c={T.onAccent || "#fff"}/> {busy ? "Konum alınıyor…" : "Konumumu kullan"}
+      </button>
+      <input value={q} onChange={e => setQ(e.target.value)} placeholder="ya da şehir / ilçe arayın (örn. Iğdır, Kapadokya)" style={inp}/>
+      {msg && <div style={{ fontSize: 12, color: T.orangeL, lineHeight: 1.5 }}>{msg}</div>}
+      {sonuc.length > 0 && (
+        <div style={{ border: `1px solid ${T.border}`, borderRadius: 12, overflow: "hidden" }}>
+          {sonuc.map((k, i) => (
+            <button key={i} onClick={() => sec(k)} style={{ display: "block", width: "100%", textAlign: "left", padding: "11px 12px", minHeight: 44,
+              background: "transparent", border: "none", borderTop: i ? `1px solid ${T.border}` : "none", color: T.text, fontSize: 13.5, cursor: "pointer" }}>
+              {k.name}
+            </button>
+          ))}
+        </div>
+      )}
+      {q.trim().length < 2 && (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+          {TURKEY_CITIES.map(c => (
+            <button key={c.name} onClick={() => sec(c)} style={{ fontSize: 12.5, padding: "8px 11px", minHeight: 36, borderRadius: 99,
+              background: "rgba(255,255,255,0.05)", border: `1px solid ${T.border}`, color: T.text2, cursor: "pointer" }}>{c.name}</button>
+          ))}
+        </div>
+      )}
+      {value && <button onClick={() => setAcik(false)} style={{ background: "none", border: "none", color: T.text3, fontSize: 12.5, padding: 8, cursor: "pointer" }}>Vazgeç</button>}
+    </div>
+  );
+};
+
 export const AltinSaat = ({ appointments = [], onSelectAppointment }) => {
-  const [selectedCity, setSelectedCity] = useState(TURKEY_CITIES[3]); // Kocaeli varsayılan
+  // Konum sabit değil: kullanıcının seçtiği / cihazın konumu (bu cihazda saklanır)
+  const [selectedCity, setSelectedCity] = useState(() => getKonum());
   const [selectedDate, setSelectedDate] = useState(() => new Date().toISOString().split("T")[0]);
 
   // Güneş zamanları
   const sunTimes = useMemo(() => {
-    return calculateSunTimes(selectedDate, selectedCity.lat, selectedCity.lon);
+    return selectedCity ? calculateSunTimes(selectedDate, selectedCity.lat, selectedCity.lon) : null;
   }, [selectedDate, selectedCity]);
+
+  // Konum henüz seçilmediyse önce onu iste
+  if (!selectedCity) return (
+    <div className="fade-in" style={{ padding: "0 20px 40px" }}>
+      <PageHeader title="Altın Saat & Işık Sihirbazı" sub="Dış mekan çekimlerinde mükemmel ters ışık ve gün batımı dakikaları"/>
+      <Card style={{ padding: 18 }}>
+        <div style={{ fontSize: 15, fontWeight: 600, color: T.text, marginBottom: 6 }}>Çekim konumunu seçin</div>
+        <div style={{ fontSize: 13, color: T.text2, lineHeight: 1.6, marginBottom: 14 }}>
+          Gün batımı ve altın saat, bulunduğunuz yere göre değişir. Konumunuz yalnızca bu cihazda saklanır.
+        </div>
+        <KonumSecici value={null} onSelect={setSelectedCity}/>
+      </Card>
+    </div>
+  );
 
   // Canlı geri sayım / durum
   const now = new Date();
@@ -127,34 +206,12 @@ export const AltinSaat = ({ appointments = [], onSelectAppointment }) => {
 
       {/* Şehir ve Tarih Seçimi */}
       <Card glow style={{ padding: 18, marginBottom: 18 }}>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 12 }}>
           <div>
             <label style={{ fontSize: 11, color: T.text3, fontWeight: 600, display: "block", marginBottom: 6 }}>
-              ÇEKİM ŞEHRİ
+              ÇEKİM KONUMU
             </label>
-            <select
-              value={selectedCity.name}
-              onChange={(e) => {
-                const found = TURKEY_CITIES.find(c => c.name === e.target.value);
-                if (found) setSelectedCity(found);
-              }}
-              style={{
-                width: "100%",
-                background: "rgba(255,255,255,0.06)",
-                border: `1px solid ${T.border}`,
-                color: T.text,
-                borderRadius: 12,
-                padding: "10px 12px",
-                fontSize: 13,
-                outline: "none"
-              }}
-            >
-              {TURKEY_CITIES.map(c => (
-                <option key={c.name} value={c.name} style={{ background: "#111", color: "#fff" }}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
+            <KonumSecici value={selectedCity} onSelect={setSelectedCity}/>
           </div>
 
           <div>

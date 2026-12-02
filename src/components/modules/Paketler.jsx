@@ -25,7 +25,7 @@ export const Paketler = ({ data, setData, role }) => {
 
   const saveEdit = () => {
     if(!editPkg.name||!editPkg.price) return;
-    const updated = {...editPkg, price:Number(editPkg.price), includes:(editPkg.includes||[]).filter(Boolean)};
+    const updated = {...editPkg, sample:false, price:Number(editPkg.price), includes:(editPkg.includes||[]).filter(Boolean)};
     const oldName = data.packages.find(pkg=>pkg.id===editPkg.id)?.name;
     const renamed = oldName && oldName!==updated.name;
     // Müşteri ve randevular pakete isimle bağlı: ad değişirse onları da güncelle
@@ -58,13 +58,22 @@ export const Paketler = ({ data, setData, role }) => {
     <div className="fade-in">
       <PageHeader title="Paketler" sub="Hizmet paketleri ve fiyatlar" action={isAdmin} onAction={()=>setShowAdd(true)} actionLabel="Paket Ekle"/>
       <div style={{ padding:"0 20px" }}>
-        {[...data.packages].sort((a,b)=>a.price-b.price).map(pkg=>{
+        {(data.packages||[]).some(p=>p.sample) && (
+          <Card style={{ marginBottom:14, padding:14, fontSize:13, color:T.text2, lineHeight:1.6 }}>
+            <b style={{ color:T.text }}>Örnek paketler.</b> Kendi paketlerinizi ekleyin ya da bu örnekleri düzenleyin;
+            ilk paketinizi kaydettiğinizde örnekler kaybolur.
+          </Card>
+        )}
+        {[...(data.packages||[])].sort((a,b)=>a.price-b.price).map(pkg=>{
           const useCount = data.clients.filter(c=>c.package===pkg.name).length;
           return (
             <Card key={pkg.id} style={{ marginBottom:14, borderColor:pkg.color+"44" }}>
               <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start", marginBottom:16 }}>
                 <div style={{ flex:1 }}>
-                  <div style={{ fontFamily:"Playfair Display", fontSize:24, fontWeight:600, color:pkg.color }}>{pkg.name}</div>
+                  <div style={{ display:"flex", alignItems:"center", gap:8, flexWrap:"wrap" }}>
+                    <div style={{ fontFamily:"Playfair Display", fontSize:24, fontWeight:600, color:pkg.color }}>{pkg.name}</div>
+                    {pkg.sample && <span style={{ fontSize:10.5, fontWeight:700, letterSpacing:0.4, color:T.text3, border:`1px solid ${T.border}`, borderRadius:6, padding:"2px 6px" }}>ÖRNEK</span>}
+                  </div>
                   {useCount>0 && <div style={{ fontSize:12, color:T.text3, marginTop:4 }}>{useCount} müşteri bu pakette</div>}
                 </div>
                 <div style={{ display:"flex", alignItems:"center", gap:10 }}>

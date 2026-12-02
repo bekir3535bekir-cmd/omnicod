@@ -39,7 +39,7 @@ export const HizliNot = ({ data, setData }) => {
   return (
     <>
       {/* Floating buton */}
-      <button onClick={()=>setOpen(true)} aria-label="Hızlı not"
+      <button className="fab" onClick={()=>setOpen(true)} aria-label="Hızlı not"
         style={{ position:"fixed", bottom:"var(--fab-bottom-1, calc(90px + env(safe-area-inset-bottom)))", right:"var(--fab-right, max(16px, calc(50% - 200px)))", zIndex:80,
           width:50, height:50, borderRadius:99,
           background: T.gold,
@@ -99,7 +99,7 @@ export const HizliArama = ({ data, setActive }) => {
 
   return (
     <>
-      <button onClick={()=>setOpen(true)} aria-label="Hızlı arama"
+      <button className="fab" onClick={()=>setOpen(true)} aria-label="Hızlı arama"
         style={{ position:"fixed", bottom:"var(--fab-bottom-2, calc(148px + env(safe-area-inset-bottom)))", right:"var(--fab-right, max(16px, calc(50% - 200px)))", zIndex:80,
           width:50, height:50, borderRadius:99,
           background:T.card2, border:`1px solid ${T.border}`,

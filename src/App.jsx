@@ -92,6 +92,20 @@ export default function App() {
   const [skipStaffPick, setSkipStaffPick] = useState(false);
   const [showGece, setShowGece] = useState(false);
 
+  // Yüzen düğmeler: aşağı kaydırırken gizle, yukarı kaydırınca / sayfanın başında göster
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      document.body.classList.toggle("fab-hidden", y > last && y > 80);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); document.body.classList.remove("fab-hidden"); };
+  }, []);
+  useEffect(() => { document.body.classList.remove("fab-hidden"); window.scrollTo(0, 0); }, [active]);
+
   // Veri değişikliklerini anında yerel depolamaya kaydet
   useEffect(() => {
     if (dbReady) {
@@ -772,7 +786,10 @@ export default function App() {
                 <Ic n="back" s={16} c={T.text2}/>
               </button>
             )}
-            <Logo compact showText={!studioName}/>
+            <button onClick={()=>setActive("dashboard")} aria-label="Ana sayfa"
+              style={{ background:"none", border:"none", padding:0, minWidth:44, minHeight:44, display:"flex", alignItems:"center", cursor:"pointer" }}>
+              <Logo compact showText={!studioName}/>
+            </button>
             {studioName && <div style={{ position:"absolute", left:"50%", transform:"translateX(-50%)", maxWidth:"55%", fontSize:15, fontWeight:600, color:T.text,
               whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis", pointerEvents:"none" }}>{studioName}</div>}
             <div style={{ marginLeft:"auto", display:"flex", gap:8, alignItems:"center" }}>

@@ -54,8 +54,6 @@
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>UISupportedInterfaceOrientations~ipad</key>
 	<array>
@@ -69,6 +67,8 @@
 	<!-- Yalnızca standart HTTPS kullanılır: ihracat şifreleme beyanı gerekmez -->
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Altın saat ve gün batımı saatlerini bulunduğunuz yere göre hesaplamak için kullanılır. Konumunuz yalnızca bu cihazda saklanır.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Sesli asistanla randevu ve not eklerken sesinizi dinlemek için mikrofon kullanılır. Ses kaydı saklanmaz.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>

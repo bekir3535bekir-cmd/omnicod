@@ -113,6 +113,8 @@ button { cursor:pointer; border:none; background:transparent; }
   button:not(:has(button)) { position: relative; }
   button:not(:has(button))::after { content: ""; position: absolute; top: 50%; left: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
 }
+.fab { transition: transform 0.25s cubic-bezier(.16,1,.3,1), opacity 0.2s ease; }
+body.fab-hidden .fab { transform: translateY(160px); opacity: 0; pointer-events: none; }
 @media (max-width: 860px) {
   .bs-wrap { align-items: flex-end !important; padding: 0 !important; }
   .bs-box { max-width: none !important; border-radius: 20px 20px 0 0 !important; max-height: 92vh !important; padding-bottom: env(safe-area-inset-bottom); animation: slideUp 0.35s cubic-bezier(.16,1,.3,1) !important; }

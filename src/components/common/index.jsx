@@ -5,6 +5,7 @@ import { fmt, fmtDate, uid, MN, daysLeft } from "../../utils/helpers";
 import { CEKIM_CHECKLIST } from "../../constants/templates";
 import { TIPS, isTipSeen, markTipSeen } from "../../constants/tips";
 import { haptic } from "../../services/native";
+import { getKonum } from "../../services/konum";
 
 // ─── BASE COMPONENTS ─────────────────────────────────────────────────────────
 // Tıklanabilir kart klavyeyle de seçilebilir (Tab ile gelinir, Enter/Boşluk ile açılır)
@@ -97,7 +98,18 @@ const GoldButton = ({ label, icon, onClick, full, sm, variant="primary", disable
 
 export const CustomSelect = ({ value, onChange, options, placeholder="Seçiniz..." }) => {
   const [open, setOpen] = useState(false);
+  const [dropUp, setDropUp] = useState(false);
   const ref = useRef(null);
+  const toggle = () => {
+    if (!open && ref.current) {
+      const r = ref.current.getBoundingClientRect();
+      const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+      const below = vh - r.bottom - 100; // alt menü + güvenli alan payı
+      const need = Math.min(240, (options || []).length * 44 + 12);
+      setDropUp(below < need && r.top > below);
+    }
+    setOpen(prev => !prev);
+  };
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -125,7 +137,8 @@ export const CustomSelect = ({ value, onChange, options, placeholder="Seçiniz..
     <div ref={ref} style={{ position: "relative", width: "100%" }}>
       <button
         type="button"
-        onClick={() => setOpen(prev => !prev)}
+        onClick={toggle}
+        aria-expanded={open}
         style={{
           background: "rgba(255, 255, 255, 0.04)",
           backdropFilter: "blur(16px)",
@@ -164,7 +177,7 @@ export const CustomSelect = ({ value, onChange, options, placeholder="Seçiniz..
       {open && (
         <div style={{
           position: "absolute",
-          top: "calc(100% + 6px)",
+          ...(dropUp ? { bottom: "calc(100% + 6px)" } : { top: "calc(100% + 6px)" }),
           left: 0,
           right: 0,
           zIndex: 9999,
@@ -561,7 +574,7 @@ const WeatherCard = ({ date, location="" }) => {
     if(!date || dLeft === null || dLeft < 0) { setWd(null); return; }
 
     let isMounted = true;
-    const load = async (lat=37.7648, lon=30.5566) => {
+    const load = async (lat, lon, where) => {
       try {
         if(dLeft <= 14) {
           const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max,windspeed_10m_max,uv_index_max&timezone=Europe/Istanbul&start_date=${date}&end_date=${date}`);
@@ -574,7 +587,7 @@ const WeatherCard = ({ date, location="" }) => {
           const wind = Math.round(d?.daily?.windspeed_10m_max?.[0]||0);
           const uv   = Math.round(d?.daily?.uv_index_max?.[0]||0);
           const icon = wc<=1?"☀️":wc<=3?"⛅":wc<=48?"🌥":wc<=67?"🌧":wc<=77?"❄️":"⛈";
-          setWd({ icon, tmax, tmin, rain, wind, uv, type:"tahmin" });
+          setWd({ icon, tmax, tmin, rain, wind, uv, type:"tahmin", where });
         } else {
           const mo = new Date(date+"T12:00:00").getMonth()+1;
           const clim=[{m:1,t:6,tl:2,r:10},{m:2,t:7,tl:2,r:9},{m:3,t:10,tl:4,r:8},{m:4,t:14,tl:7,r:7},
@@ -583,18 +596,20 @@ const WeatherCard = ({ date, location="" }) => {
           const avg = clim.find(c=>c.m===mo)||{t:15,tl:8,r:5};
           const icon = avg.r<3?"☀️":avg.r<6?"⛅":"🌧";
           if(!isMounted) return;
-          setWd({ icon, tmax:avg.t, tmin:avg.tl, rain:avg.r*10, wind:0, uv:0, type:"istatistik" });
+          setWd({ icon, tmax:avg.t, tmin:avg.tl, rain:avg.r*10, wind:0, uv:0, type:"istatistik", where });
         }
       } catch(e) { if(isMounted) setWd(null); }
     };
 
+    const k = getKonum();
+    const fallback = () => { if(k) load(k.lat, k.lon, k.name); else if(isMounted) setWd(null); };
     if(location && location.trim().length > 2) {
       fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(location+", Türkiye")}&format=json&limit=1`)
         .then(r=>r.json())
-        .then(d=>{ if(d?.[0]) load(d[0].lat, d[0].lon); else load(); })
-        .catch(()=>load());
+        .then(d=>{ if(d?.[0]) load(d[0].lat, d[0].lon, location.slice(0,20)); else fallback(); })
+        .catch(fallback);
     } else {
-      load();
+      fallback();
     }
     return () => { isMounted = false; };
   },[date, location, dLeft]);
@@ -620,8 +635,8 @@ const WeatherCard = ({ date, location="" }) => {
           </div>
           <div style={{ fontSize:10, color:T.text3, marginTop:2 }}>
             {wd.type==="tahmin"
-              ? `${dLeft===0?"Bugün":dLeft===1?"Yarın":dLeft+" gün sonra"} — gerçek tahmin${location?` (${location.slice(0,20)})`:" (Isparta)"}`
-              : `Geçmiş yıl ortalaması${location?` (${location.slice(0,20)})`:" (Isparta)"}`}
+              ? `${dLeft===0?"Bugün":dLeft===1?"Yarın":dLeft+" gün sonra"} — gerçek tahmin${wd.where?` (${wd.where})`:""}`
+              : `Geçmiş yıl ortalaması${wd.where?` (${wd.where})`:""}`}
           </div>
         </div>
         {warn && (
