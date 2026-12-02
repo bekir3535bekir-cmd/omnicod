@@ -176,7 +176,7 @@ export const Sozlesmeler = ({ data, setData, role }) => {
           <div style={{ display:"flex", flexDirection:"column", gap:16 }}>
             <Field label="Müşteri Adı" value={form.clientName} onChange={f("clientName")} placeholder="Ad Soyad" required/>
             <Field label="Paket" value={form.package} onChange={f("package")} options={data.packages.map(p=>p.name)}/>
-            <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:12 }}>
+            <div style={{ display:"flex", flexDirection:"column", gap:16 }}>
               <DatePicker label="İmza Tarihi" value={form.signDate} onChange={f("signDate")}/>
               <DatePicker label="Etkinlik Tarihi" value={form.eventDate} onChange={f("eventDate")}/>
             </div>

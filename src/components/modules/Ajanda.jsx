@@ -652,7 +652,7 @@ export const Ajanda = ({ data: fullData, setData, role, plan, setActive, staffId
         <BottomSheet title="Randevuyu Düzenle" onClose={()=>setEditApt(null)}>
           <div style={{ display:"flex", flexDirection:"column", gap:16 }}>
             <Field label="Müşteri Adı" value={editApt.clientName} onChange={v=>setEditApt(p=>({...p,clientName:v}))} placeholder="Ad Soyad" required/>
-            <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:12 }}>
+            <div style={{ display:"flex", flexDirection:"column", gap:16 }}>
               <DatePicker label="Tarih" value={editApt.date} onChange={v=>setEditApt(p=>({...p,date:v}))} required/>
               <Field label="Saat" type="time" value={editApt.time||""} onChange={v=>setEditApt(p=>({...p,time:v}))}/>
             </div>
@@ -774,7 +774,7 @@ export const Ajanda = ({ data: fullData, setData, role, plan, setActive, staffId
             {form.clientName.length>1 && !data.clients.some(c=>c.name.toLowerCase()===form.clientName.toLowerCase() && c.phone) && (
               <Field label="Telefon" type="tel" value={form.clientPhone} onChange={f("clientPhone")} placeholder="05xx xxx xx xx"/>
             )}
-            <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:12 }}>
+            <div style={{ display:"flex", flexDirection:"column", gap:16 }}>
               <DatePicker label="Tarih" value={form.date} onChange={f("date")} required/>
               <Field label="Saat" type="time" value={form.time} onChange={f("time")}/>
             </div>

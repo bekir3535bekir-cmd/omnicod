@@ -330,17 +330,17 @@ const DatePicker = ({ label, value, onChange, required }) => {
           </div>
           {/* Gün başlıkları */}
           <div style={{ display:"grid", gridTemplateColumns:"repeat(7,1fr)", marginBottom:6 }}>
-            {DAYS.map(d=><div key={d} style={{ textAlign:"center", fontSize:10, fontWeight:600, color:T.text3, padding:"3px 0" }}>{d}</div>)}
+            {DAYS.map(d=><div key={d} style={{ textAlign:"center", fontSize:12, fontWeight:600, color:T.text3, padding:"3px 0" }}>{d}</div>)}
           </div>
           {/* Günler */}
           <div style={{ display:"grid", gridTemplateColumns:"repeat(7,1fr)", gap:2 }}>
             {cells.map((d,i)=> !d ? <div key={i}/> : (
               <button key={i} onClick={()=>pick(d)}
-                style={{ aspectRatio:"1", borderRadius:8,
+                style={{ aspectRatio:"1", minHeight:38, borderRadius:10,
                   background:isSelected(d)?T.gold:isToday(d)?T.gold+"22":"transparent",
                   border:`1px solid ${isSelected(d)?T.gold:isToday(d)?T.gold+"44":"transparent"}`,
                   color:isSelected(d)?T.bg:isToday(d)?T.goldL:T.text,
-                  fontSize:13, fontWeight:isSelected(d)||isToday(d)?700:400 }}>
+                  fontSize:15, fontWeight:isSelected(d)||isToday(d)?700:400 }}>
                 {d}
               </button>
             ))}
@@ -601,15 +601,20 @@ const WeatherCard = ({ date, location="" }) => {
       } catch(e) { if(isMounted) setWd(null); }
     };
 
-    const k = getKonum();
-    const fallback = () => { if(k) load(k.lat, k.lon, k.name); else if(isMounted) setWd(null); };
-    if(location && location.trim().length > 2) {
-      fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(location+", Türkiye")}&format=json&limit=1`)
-        .then(r=>r.json())
-        .then(d=>{ if(d?.[0]) load(d[0].lat, d[0].lon, location.slice(0,20)); else fallback(); })
-        .catch(fallback);
+    // Randevuda adres yoksa hava durumu gösterilmez — tahmin uydurulmaz
+    const clear = () => { if(isMounted) setWd(null); };
+    const loc = (location||"").trim();
+    if(loc.length > 2) {
+      // Adres tek başına bulunamazsa stüdyonun kayıtlı şehriyle birlikte aranır
+      const k = getKonum();
+      const city = k?.name ? `, ${k.name}` : "";
+      const search = q => fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=json&limit=1&countrycodes=tr`).then(r=>r.json());
+      search(loc + city)
+        .then(d=> d?.[0] ? d : (city ? search(loc) : d))
+        .then(d=>{ if(d?.[0]) load(d[0].lat, d[0].lon, loc.slice(0,20)); else clear(); })
+        .catch(clear);
     } else {
-      fallback();
+      clear();
     }
     return () => { isMounted = false; };
   },[date, location, dLeft]);

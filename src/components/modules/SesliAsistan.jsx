@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { T } from "../../constants/theme";
 import { Ic } from "../../constants/icons";
-import { Card, Pill, PageHeader, GoldButton, Field } from "../common";
+import { Card, Pill, PageHeader, GoldButton, Field, DatePicker } from "../common";
 import { uid, todayStr } from "../../utils/helpers";
 import { sb, toDB } from "../../services/supabase";
 import { canAddClient, canAddAppointment } from "../../services/plan";
@@ -91,6 +91,8 @@ export const parseVoiceCommand = (text) => {
   return { clientName, date, time, type, totalAmount, deposit };
 };
 
+const TURLER = ["Düğün","Nişan","Kına","Dış Çekim","Save The Date","Sünnet","Stüdyo Portre","Bebek","Mezuniyet","Diğer"];
+
 export const SesliAsistan = ({ data, setData, setActive }) => {
   const [listening, setListening] = useState(false);
   const [transcript, setTranscript] = useState("");
@@ -120,8 +122,7 @@ export const SesliAsistan = ({ data, setData, setActive }) => {
       recognition.onresult = (event) => {
         const text = event.results[0][0].transcript;
         setTranscript(text);
-        const result = parseVoiceCommand(text);
-        setParsed(result);
+        setParsed(withDefaults(parseVoiceCommand(text)));
         setListening(false);
       };
 
@@ -139,16 +140,25 @@ export const SesliAsistan = ({ data, setData, setActive }) => {
     }
   };
 
+  const withDefaults = (r) => ({ ...r, phone: "", location: "", package: data.packages?.[0]?.name || "" });
+
   const handleManualParse = (text) => {
     setTranscript(text);
-    const result = parseVoiceCommand(text);
-    setParsed(result);
+    setSavedSuccess(false);
+    if (!text.trim()) { setParsed(null); return; }
+    setParsed(withDefaults(parseVoiceCommand(text)));
   };
+
+  // Kartta elle düzeltilen alan
+  const edit = (k) => (v) => setParsed(p => ({ ...p, [k]: v }));
+  const num = (v) => { const n = Number(String(v).replace(/[^\d]/g, "")); return Number.isFinite(n) ? n : 0; };
 
   // Randevuyu ve müşteriyi kaydet
   const handleSave = () => {
     if (!parsed) return;
-    const exists = data.clients.some(c => c.name.toLowerCase() === parsed.clientName.toLowerCase());
+    const name = (parsed.clientName || "").trim();
+    if (!name || !parsed.date) { alert("Müşteri adı ve tarih gerekli."); return; }
+    const exists = data.clients.some(c => (c.name||"").toLocaleLowerCase("tr-TR") === name.toLocaleLowerCase("tr-TR"));
     if ((!exists && !canAddClient(data).allowed) || !canAddAppointment(data).allowed) {
       alert("Plan limitine ulaşıldı. Devam etmek için Pro'ya geçebilirsiniz.");
       if (setActive) setActive("planyonetimi");
@@ -161,11 +171,11 @@ export const SesliAsistan = ({ data, setData, setActive }) => {
 
     const newClient = {
       id: newClientId,
-      name: parsed.clientName,
-      phone: "",
+      name: name,
+      phone: (parsed.phone || "").trim(),
       email: "",
       type: parsed.type,
-      package: data.packages?.[0]?.name || "",
+      package: parsed.package || "",
       status: "aktif",
       notes: `Sesli komutla eklendi: "${transcript}"`,
       totalAmount: parsed.totalAmount,
@@ -186,12 +196,12 @@ export const SesliAsistan = ({ data, setData, setActive }) => {
     const newAppointment = {
       id: newAptId,
       clientId: newClientId,
-      clientName: parsed.clientName,
+      clientName: name,
       date: parsed.date,
       time: parsed.time,
       type: parsed.type,
       status: "onaylı",
-      location: "Stüdyo / Dış Mekan",
+      location: (parsed.location || "").trim(),
       package: newClient.package,
       totalAmount: parsed.totalAmount,
       kapora: parsed.deposit,
@@ -201,7 +211,7 @@ export const SesliAsistan = ({ data, setData, setActive }) => {
 
     const depositIncome = parsed.deposit > 0 ? {
       id: depositId,
-      clientName: parsed.clientName,
+      clientName: name,
       amount: parsed.deposit,
       type: "Kapora",
       method: "Nakit",
@@ -322,27 +332,28 @@ export const SesliAsistan = ({ data, setData, setActive }) => {
         <Card glow style={{ padding: 20, marginBottom: 20 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
             <div style={{ fontSize: 13, fontWeight: 700, color: T.goldL, textTransform: "uppercase" }}>
-              Algılanan Randevu Bilgileri
+              Algılanan Bilgiler
             </div>
             <Pill label={parsed.type} color={T.goldL} />
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 16 }}>
-            <div>
-              <div style={{ fontSize: 11, color: T.text3 }}>MÜŞTERİ / ÇİFT</div>
-              <div style={{ fontSize: 15, fontWeight: 700, color: T.text, marginTop: 2 }}>{parsed.clientName}</div>
-            </div>
-            <div>
-              <div style={{ fontSize: 11, color: T.text3 }}>TARİH & SAAT</div>
-              <div style={{ fontSize: 14, fontWeight: 700, color: T.text, marginTop: 2 }}>{parsed.date} • {parsed.time}</div>
-            </div>
-            <div>
-              <div style={{ fontSize: 11, color: T.text3 }}>TOPLAM TUTAR</div>
-              <div style={{ fontSize: 15, fontWeight: 700, color: T.greenL, marginTop: 2 }}>{parsed.totalAmount.toLocaleString("tr-TR")}</div>
-            </div>
-            <div>
-              <div style={{ fontSize: 11, color: T.text3 }}>ALINAN KAPORA</div>
-              <div style={{ fontSize: 15, fontWeight: 700, color: T.goldL, marginTop: 2 }}>{parsed.deposit.toLocaleString("tr-TR")}</div>
+          <div style={{ fontSize: 12, color: T.text3, marginBottom: 14, lineHeight: 1.5 }}>
+            Bilgileri kontrol edin; yanlış olanı kaydetmeden önce düzeltin.
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 14, marginBottom: 18 }}>
+            <Field label="Müşteri / Çift" value={parsed.clientName} onChange={edit("clientName")} placeholder="Ad Soyad" required/>
+            <Field label="Telefon" type="tel" value={parsed.phone} onChange={edit("phone")} placeholder="05xx xxx xx xx"/>
+            <DatePicker key={parsed.date} label="Tarih" value={parsed.date} onChange={edit("date")} required/>
+            <Field label="Saat" type="time" value={parsed.time} onChange={edit("time")}/>
+            <Field label="Çekim Türü" value={parsed.type} onChange={edit("type")}
+              options={TURLER.includes(parsed.type) ? TURLER : [parsed.type, ...TURLER]}/>
+            <Field label="Konum / Mekan" value={parsed.location} onChange={edit("location")} placeholder="Düğün salonu, stüdyo..."/>
+            {(data.packages || []).length > 0 && (
+              <Field label="Paket" value={parsed.package} onChange={edit("package")} options={data.packages.map(p => p.name)}/>
+            )}
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+              <Field label="Toplam Tutar (₺)" type="number" value={parsed.totalAmount || ""} onChange={v => edit("totalAmount")(num(v))} placeholder="0"/>
+              <Field label="Alınan Kapora (₺)" type="number" value={parsed.deposit || ""} onChange={v => edit("deposit")(num(v))} placeholder="0"/>
             </div>
           </div>
 
