@@ -7,6 +7,7 @@ import { Card, Pill, GoldButton, Field, DatePicker, BottomSheet, EmptyState, Pag
 import { sb, fromDB, toDB } from "../../services/supabase";
 import { getPass, setPass, verifyPass, getSession, saveSession, clearSession, getAuthUser, saveAuthUser, verifyAuthUserPass, generateVerificationCode, verifyEmailCode, getStudioInfo } from "../../services/storage";
 import { resetTrial } from "../../services/plan";
+import { printHtml } from "../../services/printHtml";
 
 
 export const HizliNot = ({ data, setData }) => {
@@ -421,10 +422,7 @@ ${pendingPayments.slice(0,5).map(c=>`
 </div>
 </body></html>`;
 
-    const win = window.open("","_blank");
-    win.document.write(html);
-    win.document.close();
-    setTimeout(()=>win.print(), 500);
+    printHtml(html, "Haftalık Rapor").catch(()=>{});
 
     // Supabase'e kaydet
     const report = {

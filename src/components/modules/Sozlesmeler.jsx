@@ -6,6 +6,7 @@ import { MSG_TEMPLATES, PROCESS_STEPS, CEKIM_CHECKLIST, SIRKET} from "../../cons
 import { Card, Pill, GoldButton, Field, DatePicker, BottomSheet, EmptyState, PageHeader, Divider, Logo } from "../common";
 import { sb, fromDB, toDB } from "../../services/supabase";
 import { getPass, setPass, getSession, saveSession, clearSession, getStudioInfo } from "../../services/storage";
+import { printHtml } from "../../services/printHtml";
 
 export const Sozlesmeler = ({ data, setData, role }) => {
   const isAdmin = role === "admin";
@@ -101,10 +102,7 @@ export const Sozlesmeler = ({ data, setData, role }) => {
   </div>
 </body>
 </html>`;
-    const win = window.open("", "_blank");
-    win.document.write(html);
-    win.document.close();
-    setTimeout(() => win.print(), 500);
+    printHtml(html, `Sözleşme ${c.clientName}`).catch(() => alert("Sözleşme açılamadı. Lütfen tekrar deneyin."));
   };
 
   return (

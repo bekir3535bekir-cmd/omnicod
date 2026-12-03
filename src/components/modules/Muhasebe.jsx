@@ -6,6 +6,7 @@ import { MSG_TEMPLATES, PROCESS_STEPS, CEKIM_CHECKLIST, SIRKET} from "../../cons
 import { Card, Pill, GoldButton, Field, DatePicker, BottomSheet, EmptyState, PageHeader, Divider, Logo } from "../common";
 import { sb, fromDB, toDB } from "../../services/supabase";
 import { getPass, setPass, getSession, saveSession, clearSession, getStudioInfo } from "../../services/storage";
+import { printHtml } from "../../services/printHtml";
 
 export const Muhasebe = ({ data, setData, role }) => {
   const isAdmin = role === "admin";
@@ -252,10 +253,7 @@ ${format==="detayli" ? `
 </footer>
 </body></html>`;
 
-    const win = window.open("","_blank");
-    win.document.write(html);
-    win.document.close();
-    setTimeout(()=>win.print(), 600);
+    printHtml(html, `Fatura ${fNo}`).catch(()=>alert("Fatura açılamadı. Lütfen tekrar deneyin."));
   };
 
   const TABS = [
