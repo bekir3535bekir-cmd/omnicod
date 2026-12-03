@@ -32,14 +32,18 @@ export const Teklif = ({ data, setData, role }) => {
   const [simDiscount, setSimDiscount] = useState("");
   const [simClient,   setSimClient]   = useState("");
   const [simNote,     setSimNote]     = useState("");
+  // Bu teklife özel elle girilen fiyatlar (paket/ekstra listesindeki varsayılanı değiştirmez)
+  const [simPrice,    setSimPrice]    = useState({});
+  const simPriceOf  = (key, def) => simPrice[key] !== undefined ? (Number(simPrice[key]) || 0) : def;
+  const setSimPriceOf = (key) => (v) => setSimPrice(p => ({ ...p, [key]: String(v).replace(/[^\d]/g, "") }));
 
-  const simBase    = data.packages.find(p=>p.name===simPkg)?.price || 0;
-  const simXtotal  = SIM_EXTRAS.filter(e=>simExtras[e.id]).reduce((s,e)=>s+e.price,0);
+  const simBase    = simPriceOf("pkg:"+simPkg, data.packages.find(p=>p.name===simPkg)?.price || 0);
+  const simXtotal  = SIM_EXTRAS.filter(e=>simExtras[e.id]).reduce((s,e)=>s+simPriceOf(e.id, e.price),0);
   const simTotal   = Math.max(0, simBase + simXtotal - (Number(simDiscount)||0));
 
   const simToQuote = () => {
     if(!simPkg) return;
-    const items = SIM_EXTRAS.filter(e=>simExtras[e.id]).map(e=>({id:uid(),label:e.label,amount:e.price}));
+    const items = SIM_EXTRAS.filter(e=>simExtras[e.id]).map(e=>({id:uid(),label:e.label,amount:simPriceOf(e.id, e.price)}));
     const q = { id:uid(), clientName:simClient||"—", package:simPkg, items,
       discount:Number(simDiscount)||0, total:simTotal, basePrice:simBase,
       note:simNote, date:todayStr(), status:"taslak" };
@@ -159,7 +163,7 @@ export const Teklif = ({ data, setData, role }) => {
                   <div style={{ fontSize:11, color:T.text3, marginTop:2 }}>{(p.includes||[]).slice(0,2).join(" · ")}</div>
                 </div>
                 <div style={{ ...NUM_FONT, fontSize:16, fontWeight:700, color:simPkg===p.name?p.color:T.text2 }}>
-                  {fmt(p.price)}
+                  {fmt(simPriceOf("pkg:"+p.name, p.price))}
                 </div>
               </button>
             ))}
@@ -175,7 +179,7 @@ export const Teklif = ({ data, setData, role }) => {
                     border:`1.5px solid ${simExtras[e.id]?T.blueL:T.border}`,
                     borderRadius:12, padding:"12px 10px", textAlign:"left" }}>
                   <div style={{ fontSize:12, fontWeight:600, color:simExtras[e.id]?T.blueL:T.text, lineHeight:1.3 }}>{e.label}</div>
-                  <div style={{ ...NUM_FONT, fontSize:12, color:T.text3, marginTop:3 }}>+{fmt(e.price)}</div>
+                  <div style={{ ...NUM_FONT, fontSize:12, color:T.text3, marginTop:3 }}>+{fmt(simPriceOf(e.id, e.price))}</div>
                 </button>
               ))}
             </div>
@@ -210,17 +214,24 @@ export const Teklif = ({ data, setData, role }) => {
 
           {/* Fiyat Özeti */}
           <div style={{ background:T.card, border:`1.5px solid ${T.gold}44`, borderRadius:16, padding:16, marginBottom:16 }}>
-            <div style={{ fontSize:13, fontWeight:600, color:T.text, marginBottom:12 }}>Fiyat Özeti</div>
+            <div style={{ fontSize:13, fontWeight:600, color:T.text, marginBottom:4 }}>Fiyat Özeti</div>
+            <div style={{ fontSize:11.5, color:T.text3, marginBottom:12 }}>Tutarlara dokunarak bu teklif için değiştirebilirsiniz.</div>
             {simPkg && (
-              <div style={{ display:"flex", justifyContent:"space-between", marginBottom:8 }}>
+              <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:8, gap:10 }}>
                 <span style={{ fontSize:13, color:T.text2 }}>{simPkg}</span>
-                <span style={{ ...NUM_FONT, fontSize:13, fontWeight:600 }}>{fmt(simBase)}</span>
+                <input inputMode="numeric" aria-label={`${simPkg} fiyatı`} value={simPriceOf("pkg:"+simPkg, simBase) ? simPriceOf("pkg:"+simPkg, simBase).toLocaleString("tr-TR") : ""}
+                  onChange={e=>setSimPriceOf("pkg:"+simPkg)(e.target.value)} placeholder="0"
+                  style={{ ...NUM_FONT, width:110, textAlign:"right", background:T.card2, border:`1px solid ${T.border}`, borderRadius:10,
+                    padding:"7px 10px", color:T.text, fontSize:13, fontWeight:600, outline:"none" }}/>
               </div>
             )}
             {SIM_EXTRAS.filter(e=>simExtras[e.id]).map(e=>(
-              <div key={e.id} style={{ display:"flex", justifyContent:"space-between", marginBottom:6 }}>
+              <div key={e.id} style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:6, gap:10 }}>
                 <span style={{ fontSize:12, color:T.text3 }}>+ {e.label}</span>
-                <span style={{ ...NUM_FONT, fontSize:12, color:T.blueL }}>+{fmt(e.price)}</span>
+                <input inputMode="numeric" aria-label={`${e.label} fiyatı`} value={simPriceOf(e.id, e.price) ? simPriceOf(e.id, e.price).toLocaleString("tr-TR") : ""}
+                  onChange={ev=>setSimPriceOf(e.id)(ev.target.value)} placeholder="0"
+                  style={{ ...NUM_FONT, width:110, textAlign:"right", background:T.card2, border:`1px solid ${T.border}`, borderRadius:10,
+                    padding:"6px 10px", color:T.blueL, fontSize:12, outline:"none" }}/>
               </div>
             ))}
             {Number(simDiscount)>0 && (
