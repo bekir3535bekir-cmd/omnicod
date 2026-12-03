@@ -18,14 +18,14 @@ export const Teklif = ({ data, setData, role }) => {
 
   // Simülatör state
   const SIM_EXTRAS = [
-    { id:"album",    label:"Fotoğraf Albümü",    price:8000,  icon:"📖" },
-    { id:"dis",      label:"Dış Çekim",          price:5000,  icon:"🌿" },
-    { id:"klip",     label:"Düğün Klibi",        price:6000,  icon:"🎬" },
-    { id:"konvoy",   label:"Konvoy Klibi",       price:4000,  icon:"🚗" },
-    { id:"baski",    label:"Baskı Paketi (50)",  price:2500,  icon:"🖼" },
-    { id:"drone",    label:"Drone Çekimi",       price:3500,  icon:"🚁" },
-    { id:"video2",   label:"2. Kameraman",       price:3000,  icon:"📹" },
-    { id:"hizli",    label:"Hızlı Teslimat",     price:2000,  icon:"⚡" },
+    { id:"album",    label:"Fotoğraf Albümü",    price:8000 },
+    { id:"dis",      label:"Dış Çekim",          price:5000 },
+    { id:"klip",     label:"Düğün Klibi",        price:6000 },
+    { id:"konvoy",   label:"Konvoy Klibi",       price:4000 },
+    { id:"baski",    label:"Baskı Paketi (50)",  price:2500 },
+    { id:"drone",    label:"Drone Çekimi",       price:3500 },
+    { id:"video2",   label:"2. Kameraman",       price:3000 },
+    { id:"hizli",    label:"Hızlı Teslimat",     price:2000 },
   ];
   const [simPkg,      setSimPkg]      = useState("");
   const [simExtras,   setSimExtras]   = useState({});
@@ -174,7 +174,6 @@ export const Teklif = ({ data, setData, role }) => {
                   style={{ background:simExtras[e.id]?T.blue+"22":T.card,
                     border:`1.5px solid ${simExtras[e.id]?T.blueL:T.border}`,
                     borderRadius:12, padding:"12px 10px", textAlign:"left" }}>
-                  {!T.flat && <div style={{ fontSize:18, marginBottom:4 }}>{e.icon}</div>}
                   <div style={{ fontSize:12, fontWeight:600, color:simExtras[e.id]?T.blueL:T.text, lineHeight:1.3 }}>{e.label}</div>
                   <div style={{ ...NUM_FONT, fontSize:12, color:T.text3, marginTop:3 }}>+{fmt(e.price)}</div>
                 </button>

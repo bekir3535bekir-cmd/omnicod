@@ -3,10 +3,10 @@ import { uid } from "../utils/helpers";
 export const MSG_TEMPLATES = [
   { label:"Randevu Onayı",     text:"Merhaba {isim}! {tarih} tarihli {tip} çekiminiz onaylanmıştır. Saat {saat}'de {konum} adresinde hazır olacağız. Sorularınız için ulaşabilirsiniz. — {studyo}" },
   { label:"Kapora Hatırlatma", text:"Merhaba {isim}! {tarih} tarihli çekiminiz için kapora ödemesini hatırlatmak istedik. Bilgi için: bize ulaşabilirsiniz. — {studyo}" },
-  { label:"Çekim Hatırlatma",  text:"Merhaba {isim}! Yarın büyük gününüz! 🎉 Ekibimiz saat {saat}'de {konum} adresinde sizinle olacak. Güzel bir gün dileriz! — {studyo}" },
+  { label:"Çekim Hatırlatma",  text:"Merhaba {isim}! Yarın büyük gününüz! Ekibimiz saat {saat}'de {konum} adresinde sizinle olacak. Güzel bir gün dileriz! — {studyo}" },
   { label:"Teşekkür Mesajı",   text:"Merhaba {isim}! Güzel anlarınıza ortak olduğumuz için teşekkür ederiz. Fotoğraflarınız hazırlanıyor, en kısa sürede iletiyoruz. — {studyo}" },
   { label:"Kalan Ödeme",       text:"Merhaba {isim}! {tarih} tarihli çekiminiz için kalan ödemeyi hatırlatmak istedik. Kolay gelsin! — {studyo}" },
-  { label:"Fotoğraflar Hazır", text:"Merhaba {isim}! 🎊 Fotoğraflarınız hazır! Dijital arşiviniz gönderildi. Mutlu günler dileriz! — {studyo}" },
+  { label:"Fotoğraflar Hazır", text:"Merhaba {isim}! Fotoğraflarınız hazır! Dijital arşiviniz gönderildi. Mutlu günler dileriz! — {studyo}" },
 ];
 
 export const PROCESS_STEPS = [
@@ -17,21 +17,21 @@ export const PROCESS_STEPS = [
   { id:"video",      label:"Video / Klip Teslim Edildi",    icon:"camera",   color:"#C94C9F" },
   { id:"album",      label:"Albüm Teslim Edildi",           icon:"box",      color:"#B8953F" },
   { id:"print",      label:"Baskılar Teslim Edildi",        icon:"copy",     color:"#6B7C5E" },
-  { id:"done",       label:"Her Şey Tamam ✅",              icon:"check",    color:"#2E7D4F" },
+  { id:"done",       label:"Her Şey Tamam",              icon:"check",    color:"#2E7D4F" },
 ];
 
 export const initProcess = () => PROCESS_STEPS.reduce((acc,s)=>({...acc,[s.id]:false}),{});
 export const isComplete = c => { const p=c.process||{}; return PROCESS_STEPS.every(s=>p[s.id]); };
 
 export const CEKIM_CHECKLIST = [
-  { id:"kamera",   label:"Kamera(lar) hazır",        icon:"📷" },
-  { id:"batarya",  label:"Bataryalar şarjlı",         icon:"🔋" },
-  { id:"hafiza",   label:"Hafıza kartları boş",       icon:"💾" },
-  { id:"lens",     label:"Lensler temiz",             icon:"🔍" },
-  { id:"flash",    label:"Flaş / ışık ekipmanı",      icon:"💡" },
-  { id:"tripod",   label:"Tripod / Stabilizer",       icon:"🎬" },
-  { id:"sozlesme", label:"Sözleşme imzalandı",        icon:"📝" },
-  { id:"musteri",  label:"Müşteri bilgilendirildi",   icon:"✅" },
+  { id:"kamera",   label:"Kamera(lar) hazır" },
+  { id:"batarya",  label:"Bataryalar şarjlı" },
+  { id:"hafiza",   label:"Hafıza kartları boş" },
+  { id:"lens",     label:"Lensler temiz" },
+  { id:"flash",    label:"Flaş / ışık ekipmanı" },
+  { id:"tripod",   label:"Tripod / Stabilizer" },
+  { id:"sozlesme", label:"Sözleşme imzalandı" },
+  { id:"musteri",  label:"Müşteri bilgilendirildi" },
 ];
 
 export const SIRKET = {

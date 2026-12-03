@@ -549,7 +549,7 @@ const Toast = ({ message, type="success", onClose }) => {
         color: type === "success" ? "#25D366" : "#ff453a",
         flexShrink: 0
       }}>
-        {type === "success" ? "✓" : "⚠️"}
+        {type === "success" ? <Ic n="check" s={16} c="currentColor"/> : <Ic n="warn" s={16} c="currentColor"/>}
       </div>
       <div style={{ flex: 1, fontSize: 13, fontWeight: 600, color: "#ffffff", lineHeight: 1.4 }}>
         {message}
@@ -586,7 +586,7 @@ const WeatherCard = ({ date, location="" }) => {
           const rain = d?.daily?.precipitation_probability_max?.[0]||0;
           const wind = Math.round(d?.daily?.windspeed_10m_max?.[0]||0);
           const uv   = Math.round(d?.daily?.uv_index_max?.[0]||0);
-          const icon = wc<=1?"☀️":wc<=3?"⛅":wc<=48?"🌥":wc<=67?"🌧":wc<=77?"❄️":"⛈";
+          const icon = wc<=1?"sun":wc<=3?"cloudSun":wc<=48?"cloud":wc<=67?"rain":wc<=77?"snow":"storm";
           setWd({ icon, tmax, tmin, rain, wind, uv, type:"tahmin", where });
         } else {
           const mo = new Date(date+"T12:00:00").getMonth()+1;
@@ -594,7 +594,7 @@ const WeatherCard = ({ date, location="" }) => {
             {m:5,t:19,tl:11,r:5},{m:6,t:24,tl:15,r:2},{m:7,t:27,tl:18,r:1},{m:8,t:27,tl:18,r:1},
             {m:9,t:23,tl:14,r:3},{m:10,t:17,tl:9,r:6},{m:11,t:12,tl:6,r:9},{m:12,t:8,tl:3,r:11}];
           const avg = clim.find(c=>c.m===mo)||{t:15,tl:8,r:5};
-          const icon = avg.r<3?"☀️":avg.r<6?"⛅":"🌧";
+          const icon = avg.r<3?"sun":avg.r<6?"cloudSun":"rain";
           if(!isMounted) return;
           setWd({ icon, tmax:avg.t, tmin:avg.tl, rain:avg.r*10, wind:0, uv:0, type:"istatistik", where });
         }
@@ -630,12 +630,13 @@ const WeatherCard = ({ date, location="" }) => {
       border:`1px solid ${warn?T.orange:wd.rain<20?T.green:T.blue}33`,
       borderRadius:12, padding:"10px 14px" }}>
       <div style={{ display:"flex", gap:10, alignItems:"center" }}>
-        <span style={{ fontSize:22 }}>{wd.icon}</span>
+        <Ic n={wd.icon} s={24} c={T.text2}/>
         <div style={{ flex:1 }}>
           <div style={{ fontSize:13, fontWeight:600, color:T.text }}>
             {wd.tmax}°C / {wd.tmin}°C
             <span style={{ fontSize:11, color:T.text3, fontWeight:400, marginLeft:8 }}>
-              💧{wd.rain}% {wd.wind>0?`💨${wd.wind}km/h`:""}
+              <span style={{ display:"inline-flex", alignItems:"center", gap:3 }}><Ic n="droplet" s={12} c={T.text3}/>%{wd.rain}</span>
+              {wd.wind>0 && <span style={{ display:"inline-flex", alignItems:"center", gap:3, marginLeft:8 }}><Ic n="wind" s={12} c={T.text3}/>{wd.wind} km/sa</span>}
             </span>
           </div>
           <div style={{ fontSize:10, color:T.text3, marginTop:2 }}>
@@ -760,7 +761,7 @@ const CekimGunuModu = ({ apt, data, onClose, onComplete }) => {
                 fontSize:14, transition:"all 0.2s" }}>
                 {checks[c.id] ? "✓" : ""}
               </div>
-              <span style={{ fontSize:14, fontWeight:500 }}>{c.icon} {c.label}</span>
+              <span style={{ fontSize:14, fontWeight:500 }}>{c.label}</span>
             </button>
           ))}
           {/* Müşteri bilgileri */}

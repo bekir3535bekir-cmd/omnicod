@@ -180,7 +180,7 @@ export const activatePro = (licenseKey) => {
     const expiry = new Date();
     expiry.setDate(expiry.getDate() + 30);
     setPlan("pro", expiry.toISOString());
-    return { success: true, message: "Pro plan aktive edildi! 🎉", expiry: expiry.toISOString() };
+    return { success: true, message: "Pro plan aktive edildi!", expiry: expiry.toISOString() };
   }
   return { success: false, message: "Geçersiz lisans kodu. Lütfen kontrol edin." };
 };

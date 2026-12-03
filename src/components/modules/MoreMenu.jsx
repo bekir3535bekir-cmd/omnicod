@@ -85,7 +85,6 @@ export const MoreMenu = ({ data, setActive, darkMode, setDarkMode, role, plan, o
 
       {/* Plan Yönetim Kartı */}
       {isAdmin && <Card onClick={()=>setActive("planyonetimi")} style={{ marginBottom:14, padding:16, display:"flex", alignItems:"center", gap:14, borderColor:isPro?T.gold:isTrial?T.blue:T.border, background:isPro?T.gold+"12":isTrial?T.blue+"12":T.card, cursor:"pointer" }}>
-        {!T.flat && <div style={{ fontSize:28 }}>{isPro?"👑":isTrial?"⏳":isStd?"⭐":"🆓"}</div>}
         <div style={{ flex:1 }}>
           <div style={{ display:"flex", alignItems:"center", gap:8 }}>
             <span style={{ fontWeight:700, fontSize:15 }}>{isPro?"Pro Plan":isTrial?"Pro Deneme":isStd?"Standart Plan":"Basic Plan"}</span>

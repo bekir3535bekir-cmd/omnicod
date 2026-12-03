@@ -316,10 +316,10 @@ export const AltinSaat = ({ appointments = [], onSelectAppointment }) => {
 
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           {[
-            { icon: "🌄", label: "Sabah Altın Saati", val: sunTimes.goldenMorning, note: "Erken sabah dış çekimleri için yumuşak ışık", col: T.goldL },
-            { icon: "☀️", label: "Öğle Zirve Güneşi", val: sunTimes.solarNoon, note: "Sert gölgeler! Difüzör veya ağaç gölgesi önerilir", col: T.orangeL },
-            { icon: "🌇", label: "Gün Batımı", val: sunTimes.sunset, note: "Güneşin ufukta kaybolduğu son silüet anı", col: T.goldL },
-            { icon: "🌌", label: "Mavi Saat (Blue Hour)", val: sunTimes.blueHour, note: "Gökyüzü laciverte bürünür, sıcak LED ile harika kontrast", col: T.blueL }
+            { label: "Sabah Altın Saati", val: sunTimes.goldenMorning, note: "Erken sabah dış çekimleri için yumuşak ışık", col: T.goldL },
+            { label: "Öğle Zirve Güneşi", val: sunTimes.solarNoon, note: "Sert gölgeler! Difüzör veya ağaç gölgesi önerilir", col: T.orangeL },
+            { label: "Gün Batımı", val: sunTimes.sunset, note: "Güneşin ufukta kaybolduğu son silüet anı", col: T.goldL },
+            { label: "Mavi Saat (Blue Hour)", val: sunTimes.blueHour, note: "Gökyüzü laciverte bürünür, sıcak LED ile harika kontrast", col: T.blueL }
           ].map((item, i) => (
             <div key={i} style={{
               display: "flex",
@@ -331,7 +331,6 @@ export const AltinSaat = ({ appointments = [], onSelectAppointment }) => {
               border: "1px solid rgba(255,255,255,0.05)"
             }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                {!T.flat && <span style={{ fontSize: 18 }}>{item.icon}</span>}
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 600, color: T.text }}>{item.label}</div>
                   <div style={{ fontSize: 11, color: T.text3, marginTop: 2 }}>{item.note}</div>

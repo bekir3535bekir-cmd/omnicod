@@ -87,7 +87,7 @@ export const ProGate = ({ feature, check, featureLabel, onUpgrade, children, pro
           <div style={{ width: 64, height: 64, borderRadius: 18, margin: "0 auto 14px", background: c + "22",
             display: "flex", alignItems: "center", justifyContent: "center", position: "relative" }}>
             <Ic n={f.icon || "star"} s={28} c={l}/>
-            <span style={{ position: "absolute", right: -6, bottom: -6, fontSize: 18 }}>🔒</span>
+            <span style={{ position: "absolute", right: -6, bottom: -6, display: "flex" }}><Ic n="lock" s={16} c={T.text2}/></span>
           </div>
           <div style={{ fontFamily: "Playfair Display", fontSize: 21, fontWeight: 700, color: l, marginBottom: 6 }}>{f.label}</div>
           {f.desc && <div style={{ fontSize: 13.5, color: T.text2, lineHeight: 1.6, marginBottom: 12 }}>{f.desc}</div>}

@@ -41,15 +41,15 @@ export const assignmentWhatsApp = (member, apt) => {
   const phone = digits.startsWith("90") ? digits : "90" + digits;
   const studio = getStudioInfo().unvan || "Stüdyo";
   const lines = [
-    `Merhaba ${String(member.name || "").split(" ")[0]} 👋`,
+    `Merhaba ${String(member.name || "").split(" ")[0]},`,
     ``,
     `${studio} — size yeni bir çekim görevi atandı:`,
     ``,
-    `👰 Müşteri: ${apt.clientName}`,
-    `📸 Tür: ${apt.type || "Çekim"}${apt.package ? " • " + apt.package : ""}`,
-    `📅 Tarih: ${apt.date ? fmtDate(apt.date) : "Belirlenmedi"}${apt.time ? " • Saat " + apt.time : ""}`,
-    apt.location ? `📍 Konum: ${apt.location}` : null,
-    apt.notes ? `📝 Not: ${apt.notes}` : null,
+    `Müşteri: ${apt.clientName}`,
+    `Tür: ${apt.type || "Çekim"}${apt.package ? " • " + apt.package : ""}`,
+    `Tarih: ${apt.date ? fmtDate(apt.date) : "Belirlenmedi"}${apt.time ? " • Saat " + apt.time : ""}`,
+    apt.location ? `Konum: ${apt.location}` : null,
+    apt.notes ? `Not: ${apt.notes}` : null,
     ``,
     `Lütfen ekipmanlarınızı çekimden önce hazırlayın. Kolay gelsin!`,
   ].filter(l => l !== null);

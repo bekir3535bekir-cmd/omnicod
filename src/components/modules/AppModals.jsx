@@ -14,10 +14,10 @@ export const HizliNot = ({ data, setData }) => {
   const [text, setText] = useState("");
   const [tag,  setTag]  = useState("genel");
   const TAGS = [
-    { id:"genel",   emoji:"📌" },
-    { id:"cekim",   emoji:"📷" },
-    { id:"fikir",   emoji:"💡" },
-    { id:"kisisel", emoji:"🌿" },
+    { id:"genel",   label:"Genel" },
+    { id:"cekim",   label:"Çekim" },
+    { id:"fikir",   label:"Fikir" },
+    { id:"kisisel", label:"Kişisel" },
   ];
   const save = () => {
     if(!text.trim()) return;
@@ -59,8 +59,8 @@ export const HizliNot = ({ data, setData }) => {
                 <button key={t.id} onClick={()=>setTag(t.id)}
                   style={{ flex:1, background:tag===t.id?T.gold+"33":"transparent",
                     border:`1px solid ${tag===t.id?T.gold:T.border}`,
-                    borderRadius:10, padding:"8px 4px", fontSize:18 }}>
-                  {t.emoji}
+                    borderRadius:10, padding:"8px 4px", fontSize:12, fontWeight:600, color:tag===t.id?T.goldL:T.text2 }}>
+                  {t.label}
                 </button>
               ))}
             </div>
@@ -87,13 +87,13 @@ export const HizliArama = ({ data, setActive }) => {
   const [query, setQuery] = useState("");
   const q = query.toLowerCase().trim();
   const results = q.length < 2 ? [] : [
-    ...data.clients.map(c=>({ type:"Müşteri", icon:"👤", label:c.name,
+    ...data.clients.map(c=>({ type:"Müşteri", label:c.name,
       sub:`${c.phone||""} • ${c.type||""} • ${fmtDate(c.date)}`,
       action:()=>setActive("musteriler") })),
-    ...data.appointments.map(a=>({ type:"Randevu", icon:"📅", label:a.clientName,
+    ...data.appointments.map(a=>({ type:"Randevu", label:a.clientName,
       sub:`${fmtDate(a.date)} • ${a.location||""} • ${a.status}`,
       action:()=>setActive("ajanda") })),
-    ...(data.reminders||[]).map(r=>({ type:"Not/Hatırlatıcı", icon:"🔔", label:r.text||r.title||"",
+    ...(data.reminders||[]).map(r=>({ type:"Not/Hatırlatıcı", label:r.text||r.title||"",
       sub:fmtDate(r.date), action:()=>setActive("hatirlatici") })),
   ].filter(r => r.label.toLowerCase().includes(q) || r.sub.toLowerCase().includes(q)).slice(0,10);
 
@@ -124,7 +124,6 @@ export const HizliArama = ({ data, setActive }) => {
               <button key={i} onClick={()=>{ r.action(); setOpen(false); setQuery(""); }}
                 style={{ background:T.card2, border:`1px solid ${T.border}`, borderRadius:14,
                   padding:"12px 14px", display:"flex", gap:12, alignItems:"center", textAlign:"left" }}>
-                {!T.flat && <div style={{ fontSize:22, flexShrink:0 }}>{r.icon}</div>}
                 <div style={{ flex:1, minWidth:0 }}>
                   <div style={{ fontWeight:600, fontSize:14, color:T.text }}>{r.label}</div>
                   <div style={{ fontSize:11, color:T.text3, marginTop:2, overflow:"hidden",
@@ -488,13 +487,12 @@ ${pendingPayments.slice(0,5).map(c=>`
           {/* Stat kartlar */}
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10, marginBottom:20 }}>
             {[
-              { icon:"📅", label:"Bu Hafta Çekim",   value:thisWeekApts.length,    color:T.goldL },
-              { icon:"💰", label:"Bu Hafta Gelir",   value:fmtShort(weekIncome),   color:T.greenL },
-              { icon:"💸", label:"Geciken Ödeme",    value:overduePayments.length, color:T.redL },
-              { icon:"📦", label:"Geciken Teslim",   value:overdueDeliveries.length,color:T.orangeL },
+              { label:"Bu Hafta Çekim",   value:thisWeekApts.length,    color:T.goldL },
+              { label:"Bu Hafta Gelir",   value:fmtShort(weekIncome),   color:T.greenL },
+              { label:"Geciken Ödeme",    value:overduePayments.length, color:T.redL },
+              { label:"Geciken Teslim",   value:overdueDeliveries.length,color:T.orangeL },
             ].map(s=>(
               <div key={s.label} style={{ background:T.card, border:`1px solid ${T.border}`, borderRadius:16, padding:14 }}>
-                {!T.flat && <div style={{ fontSize:22, marginBottom:6 }}>{s.icon}</div>}
                 <div style={{ fontSize:22, fontWeight:700, color:s.color, fontFamily:"DM Sans" }}>{s.value}</div>
                 <div style={{ fontSize:11, color:T.text3, marginTop:2 }}>{s.label}</div>
               </div>
@@ -572,7 +570,7 @@ ${pendingPayments.slice(0,5).map(c=>`
                       <div style={{ fontSize:13, fontWeight:600 }}>{c.name}</div>
                       <div style={{ fontSize:11, color:T.redL }}>Söz: {fmtDate(pending?.promiseDate)} — {fmt(pending?.amount||0)}</div>
                     </div>
-                    {ph && <button onClick={()=>window.open(`https://wa.me/90${ph}?text=${encodeURIComponent(`Merhaba ${c.name.split(" ")[0]} 👋\nÖdeme hatırlatması için ulaştık.\n${getStudioInfo().unvan || "Stüdyomuz"}`)}`, "_blank")}
+                    {ph && <button onClick={()=>window.open(`https://wa.me/90${ph}?text=${encodeURIComponent(`Merhaba ${c.name.split(" ")[0]},\nÖdeme hatırlatması için ulaştık.\n${getStudioInfo().unvan || "Stüdyomuz"}`)}`, "_blank")}
                       style={{ background:"#25D36622", border:"1px solid #25D36644", borderRadius:10,
                         padding:"6px 10px", fontSize:11, fontWeight:700, color:"#25D366", flexShrink:0 }}>WA</button>}
                   </div>
@@ -657,7 +655,7 @@ ${pendingPayments.slice(0,5).map(c=>`
                 borderRadius:14, padding:14, marginBottom:8, display:"flex", gap:12, alignItems:"center" }}>
                 <div style={{ background:t.urgent?T.red+"1A":T.card2, borderRadius:10, width:36, height:36, flexShrink:0,
                   display:"flex", alignItems:"center", justifyContent:"center", fontSize:16 }}>
-                  {t.urgent?"🔴":"🟡"}
+                  <Ic n={t.urgent?"warn":"clock"} s={16} c={t.urgent?T.redL:T.goldL}/>
                 </div>
                 <div style={{ flex:1 }}>
                   <div style={{ fontSize:13, fontWeight:600, color:t.urgent?T.text:T.text2 }}>{t.label}</div>
@@ -677,13 +675,13 @@ ${pendingPayments.slice(0,5).map(c=>`
                 <div style={{ fontSize:12, color:T.text3, marginTop:4 }}>Her şey yolunda görünüyor!</div>
               </div>
             : suggestions.map((s,i)=>{
-              const iconMap = { warn:"⚠️", info:"💡", alert:"🔴", archive:"🗂" };
+              const iconMap = { warn:"warn", info:"info", alert:"warn", archive:"box" };
               const colorMap = { warn:T.orangeL, info:T.blueL, alert:T.redL, archive:T.greenL };
               const borderMap = { warn:T.orange+"44", info:T.blue+"44", alert:T.red+"44", archive:T.green+"44" };
               return (
                 <div key={i} style={{ background:T.card, border:`1px solid ${borderMap[s.type]||T.border}`,
                   borderRadius:14, padding:14, marginBottom:8, display:"flex", gap:12, alignItems:"flex-start" }}>
-                  <div style={{ fontSize:20, flexShrink:0, marginTop:2 }}>{iconMap[s.type]||"💡"}</div>
+                  <div style={{ fontSize:20, flexShrink:0, marginTop:2 }}><Ic n={iconMap[s.type]||"info"} s={20} c={T.text2}/></div>
                   <div style={{ flex:1 }}>
                     <div style={{ fontSize:13, color:colorMap[s.type]||T.text2, lineHeight:1.5 }}>{s.text}</div>
                     {s.phone && (
@@ -855,11 +853,11 @@ export const NotDefteri = ({ data, setData, role }) => {
   };
 
   const TAGS = [
-    { id:"genel",   label:"Genel",    color:T.text3,   emoji:"📌" },
-    { id:"cekim",   label:"Çekim",    color:T.blueL,   emoji:"📷" },
-    { id:"reklam",  label:"Reklam",   color:"#C94C9F", emoji:"🎬" },
-    { id:"kisisel", label:"Kişisel",  color:T.greenL,  emoji:"🌿" },
-    { id:"fikir",   label:"Fikir",    color:T.goldL,   emoji:"💡" },
+    { id:"genel",   label:"Genel",    color:T.text3 },
+    { id:"cekim",   label:"Çekim",    color:T.blueL },
+    { id:"reklam",  label:"Reklam",   color:"#C94C9F" },
+    { id:"kisisel", label:"Kişisel",  color:T.greenL },
+    { id:"fikir",   label:"Fikir",    color:T.goldL },
   ];
 
   const getTag = (id) => TAGS.find(t=>t.id===id) || TAGS[0];
@@ -909,7 +907,7 @@ export const NotDefteri = ({ data, setData, role }) => {
                 borderRadius:99, padding:"5px 12px", fontSize:11,
                 color:filter===t.id?t.color:T.text3,
                 fontWeight:filter===t.id?700:400 }}>
-              {!T.flat && <>{t.emoji} </>}{t.label}
+              {t.label}
             </button>
           ))}
         </div>
@@ -954,14 +952,13 @@ export const NotDefteri = ({ data, setData, role }) => {
                   <div style={{ display:"flex", justifyContent:"space-between",
                     alignItems:"flex-start", marginBottom:8 }}>
                     <div style={{ display:"flex", gap:6, alignItems:"center" }}>
-                      {!T.flat && <span style={{ fontSize:13 }}>{tg.emoji}</span>}
                       <span style={{ fontSize:11, color:tg.color, fontWeight:600 }}>{tg.label}</span>
                     </div>
                     <div style={{ display:"flex", gap:8, alignItems:"center" }}>
                       <span style={{ fontSize:11, color:T.text3 }}>{n.time} · {fmtDateSh(n.date)}</span>
                       <button onClick={()=>toggleStar(n.id)}
                         style={{ background:"none", border:"none", fontSize:16,
-                          opacity:n.starred?1:0.3, cursor:"pointer" }}>⭐</button>
+                          cursor:"pointer", display:"flex" }}><Ic n="star" s={16} c={n.starred?T.goldL:T.text3}/></button>
                     </div>
                   </div>
                   <div style={{ fontSize:14, color:T.text, lineHeight:1.65,
@@ -1000,7 +997,7 @@ export const NotDefteri = ({ data, setData, role }) => {
                       borderRadius:99, padding:"6px 12px", fontSize:12,
                       color:tag===t.id?t.color:T.text3,
                       fontWeight:tag===t.id?700:400 }}>
-                    {!T.flat && <>{t.emoji} </>}{t.label}
+                    {t.label}
                   </button>
                 ))}
               </div>
@@ -1076,7 +1073,7 @@ export const MusteriPortali = ({ data, clientId, onLogout }) => {
     });
     const coverPhoto = clientPhotos.find(p => p.id === coverId);
     const coverText = coverPhoto ? `\nKapak Tercihimiz: ${coverPhoto.title}` : "";
-    const msg = `Merhaba! Albümümüz için toplam ${selectedIds.length} fotoğrafı seçtik: 🎉\n\n${names.join(", ")}${coverText}\n\nKontrol edip baskı/tasarım aşamasına geçebiliriz! — ${client.name}`;
+    const msg = `Merhaba! Albümümüz için toplam ${selectedIds.length} fotoğrafı seçtik:\n\n${names.join(", ")}${coverText}\n\nKontrol edip baskı/tasarım aşamasına geçebiliriz! — ${client.name}`;
     
     // Stüdyo WhatsApp
     const studioPhone = "905366052254";
@@ -1607,10 +1604,10 @@ export const MusteriPortali = ({ data, clientId, onLogout }) => {
                             >
                               <img src={p.url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                               {pCov && (
-                                <span style={{ position: "absolute", top: 1, left: 1, fontSize: 8 }}>⭐</span>
+                                <span style={{ position: "absolute", top: 2, left: 2, display: "flex" }}><Ic n="star" s={10} c="#FFFFFF"/></span>
                               )}
                               {!pCov && pSel && (
-                                <span style={{ position: "absolute", top: 1, left: 1, fontSize: 8 }}>❤️</span>
+                                <span style={{ position: "absolute", top: 2, left: 2, display: "flex" }}><Ic n="heart" s={10} c="#FFFFFF"/></span>
                               )}
                             </div>
                           );
@@ -1688,7 +1685,7 @@ export const MusteriPortali = ({ data, clientId, onLogout }) => {
                           cursor: "pointer"
                         }}
                       >
-                        ⭐
+                        <Ic n="star" s={14} c="currentColor"/>
                       </button>
                     </div>
                   </div>
@@ -1917,7 +1914,6 @@ export const LoginScreen = ({ onLogin, data, team = [] }) => {
     }
   };
 
-  const bgIcons = ["📷","📸","🎞️","🎬","💡","🎥","📷","📸","🎞️","🎬","💡","🎥","📷","📸","🎞️","🎬","💡","🎥","📷","📸","🎞️","🎬","💡","🎥"];
 
   return (
     <div style={{
@@ -2447,7 +2443,7 @@ export const LoginScreen = ({ onLogin, data, team = [] }) => {
                 <div style={{ width:54, height:54, borderRadius:16, margin:"0 auto 10px",
                   background:T.blue+"20", border:`1px solid ${T.blue}40`,
                   display:"flex", alignItems:"center", justifyContent:"center", fontSize:26 }}>
-                  ✉️
+                  <Ic n="mail" s={24} c={T.blueL}/>
                 </div>
                 <div style={{ fontSize:16, fontWeight:700, color:T.text }}>E-posta Doğrulama</div>
                 <div style={{ fontSize:12, color:T.text3, marginTop:4, lineHeight:1.5 }}>
@@ -2525,7 +2521,7 @@ export const LoginScreen = ({ onLogin, data, team = [] }) => {
                 <div style={{ width:54, height:54, borderRadius:16, margin:"0 auto 10px",
                   background:"rgba(59,130,246,0.14)", border:"1px solid rgba(59,130,246,0.3)",
                   display:"flex", alignItems:"center", justifyContent:"center", fontSize:24 }}>
-                  👤
+                  <Ic n="users" s={22} c="#93C5FD"/>
                 </div>
                 <div style={{ fontSize:16, fontWeight:700, color:"#E2E8F0" }}>Personel Girişi</div>
                 <div style={{ fontSize:12, color:T.text3, marginTop:3 }}>{team.length > 0 ? "Adınızı seçin ve personel şifrenizi girin" : "Personel şifrenizi girin"}</div>
@@ -2589,7 +2585,7 @@ export const LoginScreen = ({ onLogin, data, team = [] }) => {
                 <div style={{ width:54, height:54, borderRadius:16, margin:"0 auto 10px",
                   background:T.gold+"18", border:`1px solid ${T.gold}40`,
                   display:"flex", alignItems:"center", justifyContent:"center", fontSize:24 }}>
-                  📸
+                  <Ic n="camera" s={22} c={T.goldL}/>
                 </div>
                 <div style={{ fontSize:16, fontWeight:700, color:T.text }}>Müşteri Girişi</div>
                 <div style={{ fontSize:12, color:T.text3, marginTop:3 }}>Fotoğraf seçimi & çekim takibi</div>

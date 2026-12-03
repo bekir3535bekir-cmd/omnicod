@@ -103,7 +103,7 @@ END:VCARD`;
 
   // Paylaşım
   const handleShare = async () => {
-    const shareText = `📸 ${profile.studio}\n👤 ${profile.name}\n📞 ${profile.phone}\n✉️ ${profile.email}\n📍 ${profile.address}`;
+    const shareText = `${profile.studio}\n${profile.name}\nTel: ${profile.phone}\nE-posta: ${profile.email}\nAdres: ${profile.address}`;
     if (navigator.share) {
       try {
         await navigator.share({

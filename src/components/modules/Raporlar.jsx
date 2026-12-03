@@ -57,10 +57,10 @@ export const Raporlar = ({ data }) => {
   })).sort((a,b)=>b.count-a.count);
 
   const seasons = [
-    { label:"İlkbahar", months:[2,3,4], color:"#4CAF50", emoji:"🌸" },
-    { label:"Yaz",      months:[5,6,7], color:"#FF9800", emoji:"☀️" },
-    { label:"Sonbahar", months:[8,9,10],color:"#FF5722", emoji:"🍂" },
-    { label:"Kış",      months:[11,0,1],color:"#2196F3", emoji:"❄️" },
+    { label:"İlkbahar", months:[2,3,4], color:"#4CAF50" },
+    { label:"Yaz",      months:[5,6,7], color:"#FF9800" },
+    { label:"Sonbahar", months:[8,9,10],color:"#FF5722" },
+    { label:"Kış",      months:[11,0,1],color:"#2196F3" },
   ];
   const seasonData = seasons.map(s=>({
     ...s,
@@ -171,7 +171,6 @@ export const Raporlar = ({ data }) => {
               <div key={s.label} style={{ marginBottom:18 }}>
                 <div style={{ display:"flex", justifyContent:"space-between", marginBottom:8, alignItems:"center" }}>
                   <div style={{ display:"flex", gap:8, alignItems:"center" }}>
-                    {!T.flat && <span style={{ fontSize:18 }}>{s.emoji}</span>}
                     <span style={{ fontSize:14, fontWeight:600 }}>{s.label}</span>
                   </div>
                   <div style={{ display:"flex", gap:12, alignItems:"center" }}>
@@ -230,11 +229,10 @@ export const Raporlar = ({ data }) => {
                 <Card style={{ marginBottom:16 }}>
                   <div style={{ fontWeight:600, color:T.text2, marginBottom:16, fontSize:14 }}>Müşteri Kaynakları</div>
                   {refStats.map(s=>{
-                    const icons={Instagram:"📸",Google:"🔍",Tavsiye:"🤝","Düğün Fuarı":"💒",Diğer:"📌"};
-                    return (
+                                        return (
                       <div key={s.label} style={{ marginBottom:14 }}>
                         <div style={{ display:"flex", justifyContent:"space-between", marginBottom:6 }}>
-                          <span style={{ fontSize:13, fontWeight:600 }}>{!T.flat && <>{icons[s.label]||"📌"} </>}{s.label}</span>
+                          <span style={{ fontSize:13, fontWeight:600 }}>{s.label}</span>
                           <span style={{ fontSize:13, color:T.gold, fontWeight:600 }}>{s.count} müşteri</span>
                         </div>
                         <div style={{ background:T.card2, borderRadius:99, height:8 }}>

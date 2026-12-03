@@ -219,7 +219,7 @@ export const Muhasebe = ({ data, setData, role }) => {
 </table>
 
 ${S.iban ? `<div class="iban">
-  🏦 <strong>Ödeme Bilgisi:</strong> ${S.iban}<br/>
+  <strong>Ödeme Bilgisi:</strong> ${S.iban}<br/>
   <span style="font-size:11px;">Hesap Sahibi: ${S.ad}</span>
 </div>` : ""}
 
@@ -305,13 +305,12 @@ ${format==="detayli" ? `
         {tab==="ozet" && <>
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10, marginBottom:16 }}>
             {[
-              {label:"Toplam Gelir",  val:fmt(totalInc),  color:T.greenL, icon:"📈"},
-              {label:"Toplam Gider",  val:fmt(totalExp),  color:T.redL,   icon:"📉"},
-              {label:"Net Kâr",       val:fmt(netProfit), color:netProfit>=0?T.greenL:T.redL, icon:"💰"},
+              {label:"Toplam Gelir",  val:fmt(totalInc),  color:T.greenL},
+              {label:"Toplam Gider",  val:fmt(totalExp),  color:T.redL},
+              {label:"Net Kâr",       val:fmt(netProfit), color:netProfit>=0?T.greenL:T.redL},
               {label:"Bekleyen",      val:fmt(data.clients.filter(c=>c.paid<c.totalAmount).reduce((s,c)=>s+(c.totalAmount-c.paid),0)), color:T.orangeL, icon:"⏳"},
             ].map(s=>(
               <div key={s.label} style={{ background:T.card, border:`1px solid ${T.border}`, borderRadius:16, padding:14 }}>
-                {!T.flat && <div style={{ fontSize:18, marginBottom:6 }}>{s.icon}</div>}
                 <div style={{ ...NUM_FONT, fontSize:18, fontWeight:700, color:s.color }}>{s.val}</div>
                 <div style={{ fontSize:11, color:T.text3, marginTop:2 }}>{s.label}</div>
               </div>
@@ -377,7 +376,7 @@ ${format==="detayli" ? `
             </div>
             {chartData.map((d,i)=>(
               <div key={i} style={{ padding:"10px 16px", borderBottom:`1px solid ${T.border}`, display:"grid", gridTemplateColumns:"2fr 1fr 1fr 1fr", gap:8, background:i===now.getMonth()&&selYear===now.getFullYear()?T.gold+"0A":"transparent" }}>
-                <div style={{ fontSize:13, fontWeight:i===now.getMonth()&&selYear===now.getFullYear()?700:400 }}>{MN[i]}{i===now.getMonth()&&selYear===now.getFullYear()?" ⭐":""}</div>
+                <div style={{ fontSize:13, fontWeight:i===now.getMonth()&&selYear===now.getFullYear()?700:400 }}>{MN[i]}</div>
                 <div style={{ ...NUM_FONT, fontSize:12, color:T.greenL }}>{d.inc>0?fmtShort(d.inc):"—"}</div>
                 <div style={{ ...NUM_FONT, fontSize:12, color:T.redL }}>{d.exp>0?fmtShort(d.exp):"—"}</div>
                 <div style={{ ...NUM_FONT, fontSize:12, color:d.net>=0?T.greenL:T.redL, fontWeight:600 }}>{d.net!==0?fmtShort(d.net):"—"}</div>
@@ -400,7 +399,7 @@ ${format==="detayli" ? `
               {fInc.map(i=>(
                 <div key={i.id} style={{ background:T.card, border:`1px solid ${T.border}`, borderRadius:14, padding:14, marginBottom:8, display:"flex", gap:12, alignItems:"center" }}>
                   <div style={{ background: T.flat ? T.card2 : T.green+"1A", borderRadius:10, width:38, height:38, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
-                    <span style={{ fontSize:16 }}>📥</span>
+                    <Ic n="trending" s={16} c={T.greenL}/>
                   </div>
                   <div style={{ flex:1, minWidth:0 }}>
                     <div style={{ fontSize:13, fontWeight:600 }}>{i.clientName||i.type}</div>
@@ -415,7 +414,7 @@ ${format==="detayli" ? `
               {fExp.map(e=>(
                 <div key={e.id} style={{ background:T.card, border:`1px solid ${T.border}`, borderRadius:14, padding:14, marginBottom:8, display:"flex", gap:12, alignItems:"center" }}>
                   <div style={{ background: T.flat ? T.card2 : T.red+"1A", borderRadius:10, width:38, height:38, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
-                    <span style={{ fontSize:16 }}>📤</span>
+                    <Ic n="down" s={16} c={T.redL}/>
                   </div>
                   <div style={{ flex:1, minWidth:0 }}>
                     <div style={{ fontSize:13, fontWeight:600 }}>{e.description||e.category}</div>
@@ -453,13 +452,12 @@ ${format==="detayli" ? `
           {/* Vergi kartları */}
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10, marginBottom:16 }}>
             {[
-              {label:"KDV (%20)", val:fmt(yearInc*KDV_RATE), color:T.blueL, icon:"🧾", sub:"Dönemsel beyan"},
-              {label:"Stopaj (%17)", val:fmt(yearInc*STOPAJ_RATE), color:T.orangeL, icon:"🏛", sub:"Müşteri öder"},
-              {label:"Gelir Vergisi", val:fmt(gvTutar), color:T.redL, icon:"📋", sub:"Tahmini yıllık"},
-              {label:"Net Kalan", val:fmt(Math.max(0,yearInc-gvTutar)), color:T.greenL, icon:"💚", sub:"Vergi sonrası"},
+              {label:"KDV (%20)", val:fmt(yearInc*KDV_RATE), color:T.blueL, sub:"Dönemsel beyan"},
+              {label:"Stopaj (%17)", val:fmt(yearInc*STOPAJ_RATE), color:T.orangeL, sub:"Müşteri öder"},
+              {label:"Gelir Vergisi", val:fmt(gvTutar), color:T.redL, sub:"Tahmini yıllık"},
+              {label:"Net Kalan", val:fmt(Math.max(0,yearInc-gvTutar)), color:T.greenL, sub:"Vergi sonrası"},
             ].map(s=>(
               <div key={s.label} style={{ background:T.card, border:`1px solid ${T.border}`, borderRadius:14, padding:14 }}>
-                {!T.flat && <div style={{ fontSize:18, marginBottom:6 }}>{s.icon}</div>}
                 <div style={{ ...NUM_FONT, fontSize:17, fontWeight:700, color:s.color }}>{s.val}</div>
                 <div style={{ fontSize:12, fontWeight:600, color:T.text, marginTop:2 }}>{s.label}</div>
                 <div style={{ fontSize:10, color:T.text3, marginTop:2 }}>{s.sub}</div>

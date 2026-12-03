@@ -14,140 +14,120 @@ import { getPass, setPass, getSession, saveSession, clearSession, getAuthUser, g
 export const PHOTO_TECHNIQUES = [
   {
     category: "Işık & Dış Çekim",
-    icon: "🌅",
     title: "Altın Saatte Gelinlik Ters Işığı (Rim Light)",
     tip: "Güneşi çiftin tam arkasına alarak saç ve tül hatlarını parlatın. Yüzdeki sert gölgeleri yumuşatmak için önden 1/64 güçte HSS dolgu flaşı veya gümüş reflektör kullanın.",
     tag: "Dış Çekim"
   },
   {
     category: "Pozlama & Detay",
-    icon: "👰",
     title: "Gelinlik Dokusunu Kurtarma (Zebra %95)",
     tip: "Gelinliğin beyaz dantel detaylarının patlamaması için vizörde Zebra uyarısını %95'e ayarlayın. Çizgiler belirdiğinde pozlamayı -0.3 veya -0.7 EV düşürün; RAW işlerken dokular kusursuz kalır.",
     tag: "Gelinlik"
   },
   {
     category: "Stüdyo Işığı",
-    icon: "💡",
     title: "Klasik Rembrandt Portre Işığı",
     tip: "Ana ışığı (Key light) modelin 45° sağına ve 45° yukarıya yerleştirin. Modelin gölgede kalan yanağında burun gölgesiyle birleşen karakteristik üçgen ışık formu oluşturun.",
     tag: "Stüdyo"
   },
   {
     category: "Netleme & Hız",
-    icon: "🎯",
     title: "Göz Takibi (Eye-AF) ve Düğün Yürüyüşü",
     tip: "Gelin ve damat size doğru yürürken AF-C (Sürekli Netleme) ve Geniş Alan Göz AF moduna geçin. Enstantaneyi en az 1/500s tutarak hareket fluğunu tamamen engelleyin.",
     tag: "Netleme"
   },
   {
     category: "Lens & Perspektif",
-    icon: "🔍",
     title: "85mm ile Arka Plan Sıkıştırma",
     tip: "Dış çekimlerde 85mm f/1.4 veya f/1.8 lens kullanarak arka plandaki kalabalık veya karmaşık manzarayı yumuşacık bir bokeh ile eritin ve yüz hatlarını en doğal oranlarıyla yansıtın.",
     tag: "Ekipman"
   },
   {
     category: "Doğal Pozlama",
-    icon: "💬",
     title: "Poz Vermeyen Çiftler İçin Dinamik Komutlar",
     tip: "'Kameraya bakın ve gülün' demek yerine 'Birbirinize en komik anınızı fısıldayın' veya 'Yavaşça el ele bana doğru yürüyün' deyin. Spontane kahkahalar her zaman en samimi albüm kareleridir.",
     tag: "Pozlama"
   },
   {
     category: "Renk & Atmosfer",
-    icon: "🌆",
     title: "Mavi Saat (Blue Hour) ve Çift Renk Kontrastı",
     tip: "Güneş battıktan sonraki 20-30 dakikalık mavi saatte gökyüzü derin bir laciverte bürünür. Çifti arkadan sıcak bir LED (3200K) ile aydınlatarak müthiş bir turuncu-mavi renk kontrastı yakalayın.",
     tag: "Işık"
   },
   {
     category: "Grup Çekimi",
-    icon: "👥",
     title: "Kalabalık Aile Çekimlerinde Diyafram Kuralı",
     tip: "İki veya daha fazla sıra halinde dizilen aile çekimlerinde asla f/1.8 - f/2.8 ile çekim yapmayın. Tüm sıraların jilet gibi net çıkması için diyaframı en az f/5.6 - f/8 aralığına getirin.",
     tag: "Grup"
   },
   {
     category: "Detay & Aksesuar",
-    icon: "💍",
     title: "Alyans ve Makro Çekimlerinde Yansıma Hilesi",
     tip: "Yüzükleri davetiye veya buket üzerine yerleştirirken cep telefonu ekranını ayna gibi altına koyun. Çift yansıma ve 1:1 makro lens ile katalog kalitesinde detay kareleri elde edin.",
     tag: "Detay"
   },
   {
     category: "Işık Şekillendirici",
-    icon: "☂️",
     title: "Kadifemsi Cilt Dokusu İçin Derin Parabolik Softbox",
     tip: "Stüdyo portrelerinde 120cm veya 150cm derin parabolik softbox kullanarak gölge geçişlerini kadifemsi yapın. Işık kaynağını modele ne kadar yaklaştırırsanız ışık o kadar yumuşak düşer.",
     tag: "Stüdyo"
   },
   {
     category: "Göz Işığı",
-    icon: "👁️",
     title: "Catchlight (Gözdeki Yaşam Parıltısı)",
     tip: "Portrelerde bakışların canlı görünmesi için modelin göz bebeklerinde ışık yansıması (catchlight) olmalıdır. Softbox'ı modelin saat 10 veya saat 2 yönüne yerleştirip aşağı hafif eğimli açın.",
     tag: "Portre"
   },
   {
     category: "Sert Güneş",
-    icon: "☀️",
     title: "Öğle Güneşi İçin Yarı Saydam Difüzör Kurtarıcısı",
     tip: "Öğle saatinde çekim yapmak zorundaysanız çifti ağaç gölgesine alın veya üzerlerine yarı saydam 5-in-1 difüzör tutarak göz altlarındaki sert 'rakun gölgelerini' tamamen yok edin.",
     tag: "Dış Çekim"
   },
   {
     category: "Enstantane & Tül",
-    icon: "💨",
     title: "Uçuşan Gelin Tülü Dinamik Pozu",
     tip: "Yardımcınız tülü havaya bırakıp kadrajdan hızla kaçarken seri çekim modunda (H+) en az 1/1000s enstantane ile çekin. Tülün havada asılı kaldığı o büyüleyici anı dondurun.",
     tag: "Aksiyon"
   },
   {
     category: "Kompozisyon",
-    icon: "📐",
     title: "Negatif Alan (Negative Space) ile Sinematik Duruş",
     tip: "Modeli kadrajın sağ veya sol 1/3 çizgisine yerleştirin, kadrajın geri kalanını gökyüzü, deniz veya sade bir mimariye bırakın. Albüm kapakları için ideal minimalist bir etki yaratır.",
     tag: "Kompozisyon"
   },
   {
     category: "Flaş Senkronizasyonu",
-    icon: "⚡",
     title: "HSS (Yüksek Hızlı Senkronizasyon) ve f/1.4",
     tip: "Açık havada güneş altında arka planı f/1.4 ile eritirken 1/4000s enstantanede çekim yapmak için flaşınızda ve tetikleyicinizde HSS modunu mutlaka aktif edin.",
     tag: "Flaş"
   },
   {
     category: "Duygu & An",
-    icon: "🥹",
     title: "İlk Görüşme (First Look) Gizli Çekimi",
     tip: "Damat gelini ilk kez gelinlikle gördüğü anı çekerken 70-200mm telezoom ile uzakta kalın. Müdahale etmeyin; saf duyguyu, gözyaşını ve sarılmayı doğal akışında kaydedin.",
     tag: "Duygu"
   },
   {
     category: "Beyaz Dengesi (WB)",
-    icon: "🎨",
     title: "Altın Saat ve Gün Batımında Manuel Kelvin",
     tip: "Otomatik Beyaz Ayarı (AWB) gün batımının sıcak altın tonlarını soğutmaya çalışır. Gün batımının sıcaklığını korumak için Kelvin değerini manuel olarak 5600K - 6500K arasına sabitleyin.",
     tag: "Renk"
   },
   {
     category: "Poz & Vücut",
-    icon: "💃",
     title: "İnce ve Zarif Duruş İçin 'S' Eğrisi Kuralı",
     tip: "Modelin kameraya tam düz bakmasını engelleyin. Ağırlığı arka bacağa verdirtin, omuzları hafif çapraz tutun ve bir eli bel kıvrımına yerleştirerek doğal 'S' formu oluşturun.",
     tag: "Pozlama"
   },
   {
     category: "Yedeklilik & Güvenlik",
-    icon: "🛡️",
     title: "Çift Kart Yuvasına Eşzamanlı Yedekleme",
     tip: "Düğün günlerinde hafıza kartı arızası riskini sıfıra indirmek için makinenizi mutlaka Dual Slot 'Simultaneous Recording' (Eşzamanlı İkiz Kayıt) modunda tutun.",
     tag: "Güvenlik"
   },
   {
     category: "Stüdyo Arka Planı",
-    icon: "🎭",
     title: "Modeli Fonda Yüzdürme (Işık Ayrımı)",
     tip: "Modeli arka fon kağıdından en az 2 metre öne alın. Arka fona ayrı bir saç/fon spotu vererek modelin silüetini fondan jilet gibi ayırıp 3 boyutlu derinlik kazandırın.",
     tag: "Stüdyo"
@@ -167,37 +147,33 @@ const getGreetingInfo = (hour) => {
   if (hour >= 5 && hour < 12) {
     return {
       text: "Günaydın",
-      icon: "☀️",
       sub: "Bugün stüdyoda ve dış çekimlerde harika kareler yakalama zamanı!"
     };
   }
   if (hour >= 12 && hour < 18) {
     return {
       text: "İyi Günler",
-      icon: "🌤️",
       sub: "Günün randevuları, çekim akışı ve teslimatları kontrolün altında."
     };
   }
   if (hour >= 18 && hour < 23) {
     return {
       text: "İyi Akşamlar",
-      icon: "🌆",
       sub: "Günün yorgunluğunu geride bırakırken kurgu ve teslimat listeni gözden geçir."
     };
   }
   return {
     text: "İyi Geceler",
-    icon: "🌙",
     sub: "Gece mesaisinde misin? Günün çekimlerini yedeklemeyi unutma!"
   };
 };
 
 const PREP_ITEMS = [
-  { id: "batarya", label: "Kamera & Flaş bataryaları şarjda", icon: "🔋" },
-  { id: "hafiza", label: "Hafıza kartları boşaltılıp yedeklendi", icon: "💾" },
-  { id: "lens", label: "Lensler ve kamera sensörü temizlendi", icon: "🔍" },
-  { id: "flas", label: "Godox tetikleyici ve tepe flaş pilleri dolu", icon: "⚡" },
-  { id: "detay", label: "Çekim konumu ve çift istekleri incelendi", icon: "📝" },
+  { id: "batarya", label: "Kamera & Flaş bataryaları şarjda" },
+  { id: "hafiza", label: "Hafıza kartları boşaltılıp yedeklendi" },
+  { id: "lens", label: "Lensler ve kamera sensörü temizlendi" },
+  { id: "flas", label: "Godox tetikleyici ve tepe flaş pilleri dolu" },
+  { id: "detay", label: "Çekim konumu ve çift istekleri incelendi" },
 ];
 
 const PreparationCard = ({ apt, isTmr, storageKey, onGoAltinSaat, onGoPoz, onMarkReady }) => {
@@ -237,7 +213,7 @@ const PreparationCard = ({ apt, isTmr, storageKey, onGoAltinSaat, onGoPoz, onMar
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 10 }}>
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            <span style={{ fontSize: 16 }}>{isAllDone ? "✅" : "🎒"}</span>
+            <Ic n={isAllDone ? "check" : "box"} s={16} c={isAllDone ? T.greenL : T.text2}/>
             <span style={{
               fontSize: 10,
               fontWeight: 700,
@@ -313,7 +289,6 @@ const PreparationCard = ({ apt, isTmr, storageKey, onGoAltinSaat, onGoPoz, onMar
               }}>
                 {checked ? "✓" : ""}
               </div>
-              {!T.flat && <span style={{ fontSize: 15 }}>{it.icon}</span>}
               <span style={{
                 fontSize: 12,
                 color: checked ? T.text3 : T.text,
@@ -347,7 +322,7 @@ const PreparationCard = ({ apt, isTmr, storageKey, onGoAltinSaat, onGoPoz, onMar
           boxShadow: isAllDone ? "0 4px 16px rgba(22, 163, 74, 0.3)" : `0 4px 16px ${T.gold}33`
         }}
       >
-        <span>{isAllDone ? "✅" : "📢"}</span>
+        <Ic n={isAllDone ? "check" : "send"} s={16} c="currentColor"/>
         {isAllDone ? "Ekipmanlar Hazırlandı & Stüdyoya Bildirildi" : "Ekipmanları Hazırladım & Stüdyoya Bildir"}
       </button>
 
@@ -480,7 +455,6 @@ export const Dashboard = ({ data, setData, setActive, role, plan, staffId }) => 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-              {!T.flat && <span style={{ fontSize: 20 }}>{greeting.icon}</span>}
               {T.flat ? (
                 <span style={{ fontSize: 22, fontWeight: 600, color: T.text, letterSpacing: "-0.02em" }}>
                   {greeting.text}, {String(userName).split(" ")[0].toLocaleLowerCase("tr-TR").replace(/^./, c => c.toLocaleUpperCase("tr-TR"))}
@@ -546,7 +520,7 @@ export const Dashboard = ({ data, setData, setActive, role, plan, staffId }) => 
                     fontSize: 18,
                     flexShrink: 0
                   }}>
-                    ✅
+                    <Ic n="check" s={18} c={T.greenL}/>
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: 13, fontWeight: 700, color: "#4ade80" }}>
@@ -592,7 +566,7 @@ export const Dashboard = ({ data, setData, setActive, role, plan, staffId }) => 
                     fontSize: 18,
                     flexShrink: 0
                   }}>
-                    🎒
+                    <Ic n="box" s={18} c={T.text2}/>
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: 13, fontWeight: 700, color: "#fbbf24" }}>
@@ -860,7 +834,6 @@ export const Dashboard = ({ data, setData, setActive, role, plan, staffId }) => 
         }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              {!T.flat && <span style={{ fontSize: 16 }}>{currentTip.icon}</span>}
               <span style={{ fontSize: 12, fontWeight: 700, color: T.goldL, textTransform: "uppercase", letterSpacing: "0.5px" }}>
                 Çekim İpucu & Teknik
               </span>

@@ -289,7 +289,7 @@ export const Ajanda = ({ data: fullData, setData, role, plan, setActive, staffId
                 <div style={{ minWidth:0 }}>
                   <div style={{ fontWeight:700, fontSize:15 }}>{a.clientName} <span style={{ fontWeight:500, color:T.text3, fontSize:13 }}>· {a.type}</span></div>
                   <div style={{ fontSize:12.5, color:T.text2, marginTop:4 }}>
-                    {fmtDate(a.date)}{a.time ? ` · ${a.time}` : ""}{a.location ? ` · 📍 ${a.location}` : ""}
+                    {fmtDate(a.date)}{a.time ? ` · ${a.time}` : ""}{a.location ? ` · ${a.location}` : ""}
                   </div>
                   {a.staffName && <div style={{ fontSize:12, color:T.text3, marginTop:3 }}>Görevli: {a.staffName}</div>}
                   {isAdmin && <div style={{ fontSize:12, color:T.text3, marginTop:3 }}>Ekleyen: <b style={{ color:T.text2 }}>{a.requestInfo?.requested_by_name || "Personel"}</b></div>}
@@ -532,7 +532,7 @@ export const Ajanda = ({ data: fullData, setData, role, plan, setActive, staffId
           }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <span style={{ fontSize: 18 }}>👤</span>
+                <Ic n="users" s={18} c={T.text3}/>
                 <div>
                   <div style={{ fontSize: 10, color: T.text3, textTransform: "uppercase", fontWeight: 700, letterSpacing: "0.5px" }}>
                     Görevli Personel
@@ -637,7 +637,7 @@ export const Ajanda = ({ data: fullData, setData, role, plan, setActive, staffId
             style={{ width:"100%", background:`linear-gradient(135deg,${T.gold}22,${T.blue}22)`,
               border:`1.5px solid ${T.gold}66`, borderRadius:14, padding:"14px",
               display:"flex", alignItems:"center", justifyContent:"center", gap:10, marginBottom:10 }}>
-            <span style={{ fontSize:20 }}>📸</span>
+            <Ic n="camera" s={20} c={T.goldL}/>
             <span style={{ fontSize:15, fontWeight:700, color:T.goldL }}>Çekim Günü Modu</span>
           </button>
           <div style={{ display:"flex", gap:10 }}>

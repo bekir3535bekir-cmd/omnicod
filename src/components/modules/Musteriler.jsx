@@ -987,7 +987,7 @@ ${getStudioInfo().unvan || "Bizi"} tercih ettiğiniz için teşekkür ederiz. Si
                       justifyContent: "center",
                       fontSize: 18
                     }}>
-                      📸
+                      <Ic n="camera" s={18} c="currentColor"/>
                     </div>
                     <div>
                       <div style={{ fontSize:15, fontWeight:700, color:T.goldL }}>Fotoğraflar & Proofing</div>
@@ -1010,7 +1010,7 @@ ${getStudioInfo().unvan || "Bizi"} tercih ettiğiniz için teşekkür ederiz. Si
                     justifyContent: "space-between"
                   }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                      <span style={{ fontSize: 16 }}>💖</span>
+                      <Ic n="heart" s={16} c={T.goldL}/>
                       <div style={{ fontSize: 12, fontWeight: 600, color: "#ff80ab" }}>
                         Müşteri {selectedCount} fotoğraf seçti!
                         {coverPhoto && <span style={{ color: T.goldL, marginLeft: 6 }}>Kapak: {coverPhoto.title}</span>}
@@ -1188,7 +1188,7 @@ ${getStudioInfo().unvan || "Bizi"} tercih ettiğiniz için teşekkür ederiz. Si
                       onClick={() => {
                         if (!proofUrl) return alert("Müşteri linki oluşturulamadı: web sürümünün adresi ayarlanmamış (.env → VITE_PUBLIC_URL).");
                         const ph = detail.phone ? detail.phone.replace(/\D/g,"").replace(/^0/,"") : "";
-                        const msg = `Merhaba ${detail.name.split(" ")[0]} Hanım/Bey 🌸\n\n${detail.date ? fmtDate(detail.date) + " tarihli " : ""}${detail.type} çekiminizin fotoğrafları hazırlandı! 📸✨\n\nAşağıdaki bağlantıdan fotoğraflarınızı inceleyebilir, beğendiklerinizi albümünüz için kolayca seçebilirsiniz:\n\n👉 ${proofUrl}${getCurrentStudio()?.portal_code ? `\n\nLink açılmazsa: STÜDYOM → Müşteri Portalı → Stüdyo kodu: ${getCurrentStudio().portal_code}` : ""}\n\nKeyifli seçimler dileriz! 🙏\n${getStudioInfo().unvan || "Stüdyomuz"}`;
+                        const msg = `Merhaba ${detail.name.split(" ")[0]} Hanım/Bey,\n\n${detail.date ? fmtDate(detail.date) + " tarihli " : ""}${detail.type} çekiminizin fotoğrafları hazırlandı.\n\nAşağıdaki bağlantıdan fotoğraflarınızı inceleyebilir, beğendiklerinizi albümünüz için kolayca seçebilirsiniz:\n\n${proofUrl}${getCurrentStudio()?.portal_code ? `\n\nLink açılmazsa: STÜDYOM → Müşteri Portalı → Stüdyo kodu: ${getCurrentStudio().portal_code}` : ""}\n\nKeyifli seçimler dileriz.\n${getStudioInfo().unvan || "Stüdyomuz"}`;
                         if (ph) {
                           window.open(`https://wa.me/90${ph}?text=${encodeURIComponent(msg)}`,"_blank");
                         } else {
@@ -1267,7 +1267,7 @@ ${getStudioInfo().unvan || ""}`;
                 </button>
                 {kalan > 0 && isAdmin && (
                   <button onClick={()=>{
-                    const msg = `Merhaba ${detail.name.split(" ")[0]} hanım/bey 👋\n\n${fmtDate(detail.date)} tarihli çekiminize ait ${fmtTL(kalan)} tutarındaki ödemenizin hatırlatmasını yapmak istedik.\n\nKolaylıklar dileriz 🙏\n${getStudioInfo().unvan || "Stüdyomuz"}`;
+                    const msg = `Merhaba ${detail.name.split(" ")[0]} hanım/bey,\n\n${fmtDate(detail.date)} tarihli çekiminize ait ${fmtTL(kalan)} tutarındaki ödemenizin hatırlatmasını yapmak istedik.\n\nKolaylıklar dileriz.\n${getStudioInfo().unvan || "Stüdyomuz"}`;
                     window.open(`https://wa.me/90${ph}?text=${encodeURIComponent(msg)}`,"_blank");
                   }} style={{ flex:1, background:T.orange+"22", border:`1px solid ${T.orange}44`, borderRadius:12,
                     padding:"12px 8px", fontSize:12, fontWeight:700, color:T.orangeL }}>
@@ -1305,7 +1305,7 @@ ${getStudioInfo().unvan || ""}`;
                 fontSize:13,
                 fontWeight:600
               }}>
-                <span>⚠️</span>
+                <Ic n="warn" s={16} c="currentColor"/>
                 <span>{editError}</span>
               </div>
             )}
@@ -1591,7 +1591,7 @@ ${getStudioInfo().unvan || ""}`;
                 fontSize:13,
                 fontWeight:600
               }}>
-                <span>⚠️</span>
+                <Ic n="warn" s={16} c="currentColor"/>
                 <span>{addError}</span>
               </div>
             )}
@@ -1674,7 +1674,7 @@ ${getStudioInfo().unvan || ""}`;
             borderBottom: `1px solid ${T.border}`
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <span style={{ fontSize: 20 }}>💖</span>
+              <Ic n="heart" s={20} c={T.goldL}/>
               <div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: T.gold }}>Müşteri Portalı Canlı Önizleme</div>
                 <div style={{ fontSize: 11, color: T.text3 }}>{detail.name} — Fotoğraf Seçim Sistemi</div>

@@ -50,7 +50,7 @@ class ErrorBoundary extends React.Component {
           justifyContent: 'center',
           textAlign: 'center'
         }}>
-          <h2 style={{ color: '#E05A5A', marginBottom: 12 }}>⚠️ Bir Hata Oluştu</h2>
+          <h2 style={{ color: '#E05A5A', marginBottom: 12 }}>Bir Hata Oluştu</h2>
           <p style={{ color: '#999084', maxWidth: 400, fontSize: 13, marginBottom: 20 }}>
             {this.state.error?.toString()}
           </p>

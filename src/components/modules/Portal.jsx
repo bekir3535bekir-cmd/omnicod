@@ -157,7 +157,7 @@ export const Portal = ({ data, setData }) => {
     if (!clientPortalUrl) return alert("Müşteri linki oluşturulamadı: web sürümünün adresi ayarlanmamış (.env → VITE_PUBLIC_URL).");
     if (!client?.phone) return;
     const cleanPh = client.phone.replace(/\D/g, "").replace(/^0/, "");
-    const msg = `Merhaba ${client.name}! Çekim fotoğraflarınız hazır! 🎉\n\nAşağıdaki linke tıklayarak evinizden telefonunuzla fotoğraflarınızı inceleyebilir ve albümünüz için beğendiklerinizi seçebilirsiniz:\n\n🔗 ${clientPortalUrl}${getCurrentStudio()?.portal_code ? `\n\nLink açılmazsa: STÜDYOM → Müşteri Portalı → Stüdyo kodu: ${getCurrentStudio().portal_code}` : ""}\n\nKeyifli seçimler dileriz! — ${getStudioInfo().unvan || "Stüdyomuz"}`;
+    const msg = `Merhaba ${client.name}! Çekim fotoğraflarınız hazır!\n\nAşağıdaki linke tıklayarak evinizden telefonunuzla fotoğraflarınızı inceleyebilir ve albümünüz için beğendiklerinizi seçebilirsiniz:\n\n${clientPortalUrl}${getCurrentStudio()?.portal_code ? `\n\nLink açılmazsa: STÜDYOM → Müşteri Portalı → Stüdyo kodu: ${getCurrentStudio().portal_code}` : ""}\n\nKeyifli seçimler dileriz! — ${getStudioInfo().unvan || "Stüdyomuz"}`;
     window.open(`https://wa.me/90${cleanPh}?text=${encodeURIComponent(msg)}`, "_blank");
   };
 
@@ -731,10 +731,10 @@ export const Portal = ({ data, setData }) => {
                                 >
                                   <img src={p.url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                                   {pCov && (
-                                    <span style={{ position: "absolute", top: 1, left: 1, fontSize: 8 }}>⭐</span>
+                                    <span style={{ position: "absolute", top: 2, left: 2, display: "flex" }}><Ic n="star" s={10} c="#FFFFFF"/></span>
                                   )}
                                   {!pCov && pSel && (
-                                    <span style={{ position: "absolute", top: 1, left: 1, fontSize: 8 }}>❤️</span>
+                                    <span style={{ position: "absolute", top: 2, left: 2, display: "flex" }}><Ic n="heart" s={10} c="#FFFFFF"/></span>
                                   )}
                                 </div>
                               );
@@ -812,7 +812,7 @@ export const Portal = ({ data, setData }) => {
                               cursor: "pointer"
                             }}
                           >
-                            ⭐
+                            <Ic n="star" s={14} c="currentColor"/>
                           </button>
                         </div>
                       </div>

@@ -14,7 +14,6 @@ export const POSE_LIST = [
     iso: "100",
     instruction: "'Gözlerinizi yavaşça kapatın, alınlarınızı birbirine değdirin ve sanki dünyada sadece ikiniz varmış gibi derin bir nefes alın.'",
     tip: "Güneşi çiftin tam arkasına alarak saç tellerinin altın sarısı parlamasını sağlayın. Yüzleri gölgede kalırsa gümüş reflektörle yumuşak ışık verin.",
-    silhouette: "💑"
   },
   {
     id: "p2",
@@ -26,7 +25,6 @@ export const POSE_LIST = [
     iso: "100",
     instruction: "'Damat bey, gelinin arkasından sarılın ve kulağına onu ilk gördüğünüz gün ne hissettiğinizi fısıldayın.'",
     tip: "Fısıltı anındaki o tatlı gülümsemeyi ve gelinin başını geriye atışını seri çekimle (Burst) yakalayın.",
-    silhouette: "🫂"
   },
   {
     id: "p3",
@@ -38,7 +36,6 @@ export const POSE_LIST = [
     iso: "160",
     instruction: "'Gelin hanım siz sabit durup kameraya zarifçe bakın, yardımcımız tülü havaya bırakıp hızla kadrajdan kaçacak.'",
     tip: "Enstantaneyi en az 1/1000s tutun. Geniş açı ile çekerek gökyüzünün ve mekanın derinliğini tülle birleştirin.",
-    silhouette: "👰"
   },
   {
     id: "p4",
@@ -50,7 +47,6 @@ export const POSE_LIST = [
     iso: "100",
     instruction: "'Birbirinizin elini tutun, bana doğru yavaşça adımlayın ve birbirinize bakarak en sevdiğiniz tatil anısını konuşun.'",
     tip: "AF-C (Sürekli Netleme) ve Geniş Alan Göz AF kullanın. Kamera seviyenizi hafifçe bel hizasına indirerek çifti daha görkemli gösterin.",
-    silhouette: "🚶‍♂️🚶‍♀️"
   },
   {
     id: "p5",
@@ -62,7 +58,6 @@ export const POSE_LIST = [
     iso: "100",
     instruction: "'Damat bey, tek elinizle ceketinizin düğmesini iliklerken diğer elinizle saatinize bakın veya hafifçe kol düğmenizi düzeltin.'",
     tip: "Modeli ışığa 45 derece açıyla yerleştirin. Yüzün bir tarafında hafif gölge bırakarak erkeksi yüz hatlarını ve çene çizgisini belirginleştirin.",
-    silhouette: "🤵"
   },
   {
     id: "p6",
@@ -74,7 +69,6 @@ export const POSE_LIST = [
     iso: "200",
     instruction: "'Damat bey gelini belinden kavrayıp hafifçe kaldırın ve kendi etrafınızda yarım tur dönün!'",
     tip: "Gelinliğin eteklerinin havada süzüldüğü anı kaçırmamak için yüksek hızlı seri çekim modunda olun.",
-    silhouette: "💃🕺"
   },
   {
     id: "p7",
@@ -86,7 +80,6 @@ export const POSE_LIST = [
     iso: "100",
     instruction: "'Gelin hanım arkanızı hafif dönün, buketi göğüs hizanızda tutarak omzunuzun üzerinden kameraya tatlı bir bakış atın.'",
     tip: "Omuzları hafif düşürmesini söyleyin. 'S' kıvrımı vererek bel oyuntusunu ve gelinlik sırt detaylarını ön plana çıkarın.",
-    silhouette: "💐"
   },
   {
     id: "p8",
@@ -98,7 +91,6 @@ export const POSE_LIST = [
     iso: "250",
     instruction: "'Damat ortada, sağdıçlar etrafında! 3 diyince hep birlikte bağırarak şampanyayı patlatıyoruz!'",
     tip: "Damla damla patlayan köpükleri dondurmak için en az 1/1600s enstantane şarttır. Flaş kullanıyorsanız HSS moduna geçin.",
-    silhouette: "🍾"
   },
   {
     id: "p9",
@@ -110,7 +102,6 @@ export const POSE_LIST = [
     iso: "100",
     instruction: "Durgun masa çekimi. Yüzükleri buketin veya davetiyenin üzerine dikey konumlandırın.",
     tip: "Telefonun siyah ekranını yüzüklerin altına ayna gibi koyun. Diyaframı f/8 veya f/11 yaparak her iki yüzüğü de jilet gibi netleyin.",
-    silhouette: "💍"
   },
   {
     id: "p10",
@@ -122,7 +113,6 @@ export const POSE_LIST = [
     iso: "100",
     instruction: "'Ceketi tek omzunuza atın, diğer elinizi pantolon cebine koyun ve uzaklara doğru tebessüm edin.'",
     tip: "Arka planı tamamen f/1.8 ile eriterek damadı manzaradan koparın.",
-    silhouette: "🕶️"
   }
 ];
 
@@ -195,7 +185,7 @@ export const PozRehberi = () => {
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 8 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <span style={{ fontSize: 24 }}>{pose.silhouette}</span>
+                <Ic n="pose" s={24} c={T.text2}/>
                 <div>
                   <div style={{ fontSize: 15, fontWeight: 700, color: T.text }}>{pose.title}</div>
                   <div style={{ fontSize: 11, color: T.goldL, marginTop: 2, fontWeight: 600 }}>{pose.tag} • {pose.category}</div>
@@ -267,7 +257,7 @@ export const PozRehberi = () => {
             }}
           >
             <div style={{ fontSize: 56, marginBottom: 12 }}>
-              {selectedPose.silhouette}
+              <Ic n="pose" s={48} c={T.text2}/>
             </div>
 
             <div style={{ fontSize: 18, fontWeight: 800, color: T.text, marginBottom: 4 }}>
