@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { T } from "../../constants/theme";
 import { Ic } from "../../constants/icons";
 import { Card, Pill, PageHeader, GoldButton, Field, DatePicker } from "../common";
@@ -102,7 +102,37 @@ export const SesliAsistan = ({ data, setData, setActive }) => {
   // Web Speech Recognition
   const SpeechRecognition = typeof window !== "undefined" && (window.SpeechRecognition || window.webkitSpeechRecognition);
 
+  // Dinleme oturumu: ikinci dokunuş durdurur; iPhone'da tanıma kendiliğinden bitmeyebildiği için
+  // ara sonuçları biriktirip durdurulunca veya süre dolunca işliyoruz.
+  const recRef = useRef(null);
+  const heardRef = useRef("");
+  const timerRef = useRef(null);
+
+  const finishListening = () => {
+    clearTimeout(timerRef.current);
+    recRef.current = null;
+    setListening(false);
+    const text = heardRef.current.trim();
+    heardRef.current = "";
+    if (text) {
+      setTranscript(text);
+      setParsed(withDefaults(parseVoiceCommand(text)));
+    }
+  };
+
+  const stopListening = () => {
+    const rec = recRef.current;
+    if (!rec) { setListening(false); return; }
+    try { rec.stop(); } catch { /* zaten durmuş */ }
+    // Bazı cihazlarda stop() sonrası onend gelmiyor; kısa süre sonra kendimiz bitiriyoruz.
+    clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => { if (recRef.current === rec) { try { rec.abort(); } catch {} finishListening(); } }, 1500);
+  };
+
+  useEffect(() => () => { clearTimeout(timerRef.current); try { recRef.current?.abort(); } catch {} }, []);
+
   const startListening = () => {
+    if (listening) { stopListening(); return; }
     if (!SpeechRecognition) {
       alert("Tarayıcınız ses tanımayı desteklemiyor. Aşağıdaki metin kutusuna konuşur gibi yazabilirsiniz!");
       return;
@@ -111,8 +141,9 @@ export const SesliAsistan = ({ data, setData, setActive }) => {
     try {
       const recognition = new SpeechRecognition();
       recognition.lang = "tr-TR";
-      recognition.continuous = false;
-      recognition.interimResults = false;
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      heardRef.current = "";
 
       recognition.onstart = () => {
         setListening(true);
@@ -120,22 +151,23 @@ export const SesliAsistan = ({ data, setData, setActive }) => {
       };
 
       recognition.onresult = (event) => {
-        const text = event.results[0][0].transcript;
-        setTranscript(text);
-        setParsed(withDefaults(parseVoiceCommand(text)));
-        setListening(false);
+        let text = "";
+        for (let i = 0; i < event.results.length; i++) text += event.results[i][0].transcript + " ";
+        heardRef.current = text.replace(/\s+/g, " ").trim();
+        setTranscript(heardRef.current);
       };
 
-      recognition.onerror = () => {
-        setListening(false);
-      };
+      recognition.onerror = () => { if (recRef.current === recognition) finishListening(); };
+      recognition.onend = () => { if (recRef.current === recognition) finishListening(); };
 
-      recognition.onend = () => {
-        setListening(false);
-      };
-
+      recRef.current = recognition;
       recognition.start();
+      setListening(true);
+      // Güvenlik: en fazla 30 sn dinle
+      clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(() => { if (recRef.current === recognition) stopListening(); }, 30000);
     } catch (e) {
+      recRef.current = null;
       setListening(false);
     }
   };
@@ -260,9 +292,8 @@ export const SesliAsistan = ({ data, setData, setActive }) => {
         overflow: "hidden"
       }}>
         {/* Pulsing Mic Button */}
-        <button aria-label={listening ? "Dinleniyor" : "Konuşmaya başla"}
+        <button aria-label={listening ? "Dinlemeyi bitir" : "Konuşmaya başla"}
           onClick={startListening}
-          disabled={listening}
           style={{
             width: 80,
             height: 80,
@@ -284,7 +315,7 @@ export const SesliAsistan = ({ data, setData, setActive }) => {
         </button>
 
         <div style={{ fontSize: 16, fontWeight: 700, color: listening ? T.redL : T.text, marginTop: 16 }}>
-          {listening ? "Sizi dinliyorum, konuşun..." : "Konuşmak İçin Dokunun"}
+          {listening ? "Dinliyorum… bitince tekrar dokunun" : "Konuşmak İçin Dokunun"}
         </div>
 
         <div style={{ fontSize: 12.5, color: T.text3, marginTop: 6, lineHeight: 1.5 }}>

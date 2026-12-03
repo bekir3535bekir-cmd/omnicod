@@ -61,14 +61,32 @@ export const Muhasebe = ({ data, setData, role }) => {
   const STOPAJ_RATE  = 0.17;
   const kdvTutar     = totalInc * KDV_RATE;
   const stopajTutar  = totalInc * STOPAJ_RATE;
-  // Gelir vergisi dilimleri 2024
-  const gvDilim = (yil) => {
-    if(yil <= 110000) return yil * 0.15;
-    if(yil <= 230000) return 16500 + (yil-110000)*0.20;
-    if(yil <= 580000) return 40500 + (yil-230000)*0.27;
-    if(yil <= 3000000)return 135000 + (yil-580000)*0.35;
-    return 982000 + (yil-3000000)*0.40;
+  // Gelir vergisi dilimleri (ücret dışı gelirler, GVK 103). Tablo olmayan yıllarda en yakın önceki yıl kullanılır.
+  const GV_TARIFE = {
+    2024: [110000, 230000, 580000, 3000000],
+    2025: [158000, 330000, 800000, 4300000],
+    2026: [190000, 400000, 1000000, 5300000],
   };
+  const GV_ORAN = [0.15, 0.20, 0.27, 0.35, 0.40];
+  const gvYil = Object.keys(GV_TARIFE).map(Number).filter(y => y <= selYear).pop() || 2024;
+  const gvSinir = GV_TARIFE[gvYil];
+  const gvDilim = (yil) => {
+    let vergi = 0, alt = 0;
+    for (let i = 0; i < gvSinir.length; i++) {
+      if (yil <= gvSinir[i]) return vergi + (yil - alt) * GV_ORAN[i];
+      vergi += (gvSinir[i] - alt) * GV_ORAN[i]; alt = gvSinir[i];
+    }
+    return vergi + (yil - alt) * GV_ORAN[4];
+  };
+  const trSayi = (n) => n.toLocaleString("tr-TR");
+  const gvSatirlar = GV_ORAN.map((oran, i) => {
+    const alt = i === 0 ? 0 : gvSinir[i - 1], ust = gvSinir[i];
+    return {
+      label: ust ? `${trSayi(alt)} – ${trSayi(ust)}` : `${trSayi(alt)} üzeri`,
+      rate: `${Math.round(oran * 100)}%`,
+      active: yearInc > alt && (ust ? yearInc <= ust : true) || (i === 0 && yearInc <= 0),
+    };
+  });
   const gvTutar = gvDilim(yearInc);
 
   // Grafik verisi — son 12 ay
@@ -467,14 +485,8 @@ ${format==="detayli" ? `
 
           {/* Gelir vergisi dilimi */}
           <div style={{ background:T.card, border:`1px solid ${T.border}`, borderRadius:16, padding:16, marginBottom:16 }}>
-            <div style={{ fontSize:13, fontWeight:700, color:T.text, marginBottom:12 }}>Gelir Vergisi Dilimleri (2024)</div>
-            {[
-              {label:"0 – 110.000",     rate:"15%", active:yearInc<=110000},
-              {label:"110.000 – 230.000",rate:"20%", active:yearInc>110000&&yearInc<=230000},
-              {label:"230.000 – 580.000",rate:"27%", active:yearInc>230000&&yearInc<=580000},
-              {label:"580.000 – 3.000.000",rate:"35%",active:yearInc>580000&&yearInc<=3000000},
-              {label:"3.000.000 üzeri",  rate:"40%", active:yearInc>3000000},
-            ].map(d=>(
+            <div style={{ fontSize:13, fontWeight:700, color:T.text, marginBottom:12 }}>Gelir Vergisi Dilimleri ({gvYil})</div>
+            {gvSatirlar.map(d=>(
               <div key={d.label} style={{ display:"flex", justifyContent:"space-between", padding:"8px 12px", borderRadius:8, marginBottom:4,
                 background:d.active?T.gold+"22":"transparent", border:`1px solid ${d.active?T.gold+"44":"transparent"}` }}>
                 <span style={{ fontSize:12, color:d.active?T.goldL:T.text3 }}>{d.label}</span>
