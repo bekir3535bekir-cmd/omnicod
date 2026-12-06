@@ -566,6 +566,27 @@ const Toast = ({ message, type="success", onClose }) => {
 // ════════════════════════════════════════════════
 // HAVA DURUMU KARTI
 // ════════════════════════════════════════════════
+// Konum yazısı gerçekten bir adres/yer mi? Harita aramasının bulduğu sonucun adı, yazılan kelimelerle
+// örtüşmeli ve sonuç adres türünde (il, ilçe, mahalle, cadde, salon, otel, park…) olmalı.
+// Böylece "TEST", "abc" gibi yazılar rastgele bir dükkâna/tesise eşleşip hava durumu getirmez.
+const ADRES_TURLERI = ["place","boundary","highway","tourism","leisure","amenity","historic","natural","building","landuse","aeroway"];
+// Yer adlarında geçen genel ekler: "Alsancak Mahallesi" yazılmasa da "Alsancak" ile eşleşsin
+const GENEL_EKLER = ["mahallesi","mahalle","mah","caddesi","cadde","cad","sokağı","sokak","sok","bulvarı","bulvar","blv","köyü","köy","ilçesi","beldesi","meydanı","yolu"];
+const kelimeler = s => (s||"").toLocaleLowerCase("tr-TR").replace(/[^\p{L}\p{N}]+/gu," ").trim().split(" ").filter(Boolean);
+const adresUyar = (yazi, x) => {
+  if(!x || !ADRES_TURLERI.includes(x.category)) return false;
+  const q = kelimeler(yazi), ad = kelimeler(x.name).filter(a => !GENEL_EKLER.includes(a));
+  if(!ad.length) return false;
+  // Bulunan yerin adındaki her kelime, yazılan kelimelerden biriyle eşleşmeli (Cad. ↔ Caddesi gibi kısaltmalar dahil)
+  return ad.every(a => q.some(w => w === a || (w.length >= 3 && a.startsWith(w)) || (a.length >= 3 && w.startsWith(a))));
+};
+// Kartta gösterilecek kısa yer adı: "Kadıköy, İstanbul" gibi
+const yerAdi = (x) => {
+  const a = x?.address || {};
+  const parcalar = [x?.name, a.town || a.city_district || a.county || a.suburb, a.province || a.state || a.city];
+  return parcalar.filter((p, i) => p && parcalar.indexOf(p) === i).slice(0, 2).join(", ");
+};
+
 const WeatherCard = ({ date, location="" }) => {
   const [wd, setWd] = useState(null);
   const dLeft = date ? daysLeft(date) : null;
@@ -608,10 +629,11 @@ const WeatherCard = ({ date, location="" }) => {
       // Adres tek başına bulunamazsa stüdyonun kayıtlı şehriyle birlikte aranır
       const k = getKonum();
       const city = k?.name ? `, ${k.name}` : "";
-      const search = q => fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=json&limit=1&countrycodes=tr`).then(r=>r.json());
+      const search = q => fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=jsonv2&limit=5&countrycodes=tr&addressdetails=1&accept-language=tr`)
+        .then(r=>r.json()).then(list => (Array.isArray(list) ? list : []).find(x => adresUyar(loc, x)) || null);
       search(loc + city)
-        .then(d=> d?.[0] ? d : (city ? search(loc) : d))
-        .then(d=>{ if(d?.[0]) load(d[0].lat, d[0].lon, loc.slice(0,20)); else clear(); })
+        .then(d=> d ? d : (city ? search(loc) : null))
+        .then(d=>{ if(d) load(d.lat, d.lon, yerAdi(d) || loc.slice(0,20)); else clear(); })
         .catch(clear);
     } else {
       clear();
