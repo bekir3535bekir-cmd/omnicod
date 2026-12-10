@@ -150,13 +150,20 @@ export default function App() {
   const [pendingClientId, setPendingClientId] = useState(null); // Takvim'den müşteri kartı açmak için
   const [staffId, setStaffId] = useState(() => getStaffId());
   const [showBildirim, setShowBildirim] = useState(false);
-  // Geniş ekranda (masaüstü uygulaması / bilgisayar tarayıcısı) masaüstü düzeni kullanılır
-  const [isDesktop, setIsDesktop] = useState(() => typeof window !== "undefined" && window.innerWidth >= 1024);
+  // Geniş ekranda (iPad, masaüstü uygulaması, bilgisayar tarayıcısı) sol menülü geniş düzen kullanılır.
+  // 700px: en küçük iPad (mini, dikey 744px) de geniş düzene girer; telefonlar (en geniş ~440px) girmez.
+  const WIDE_MIN = 700;
+  const [viewW, setViewW] = useState(() => typeof window !== "undefined" ? window.innerWidth : 1280);
   useEffect(() => {
-    const onResize = () => setIsDesktop(window.innerWidth >= 1024);
+    const onResize = () => setViewW(window.innerWidth);
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
+  const isDesktop = viewW >= WIDE_MIN;
+  const isCompactWide = isDesktop && viewW < 1024; // dikey iPad: daha dar sol menü
+  // Geniş düzende hızlı arama / hızlı not düğmeleri üst çubukta (içeriğin üstüne binmesinler)
+  const [showHizliAra, setShowHizliAra] = useState(false);
+  const [showHizliNot, setShowHizliNot] = useState(false);
   useEffect(() => {
     document.documentElement.classList.toggle("desktop", isDesktop);
   }, [isDesktop]);
@@ -647,8 +654,8 @@ export default function App() {
                 )}
               </BottomSheet>
             )}
-            {isAdminRole && <HizliNot data={data} setData={setData}/>}
-            <HizliArama data={viewData} setActive={setActive}/>
+            {isAdminRole && <HizliNot data={data} setData={setData} hideFab={isDesktop} open={isDesktop ? showHizliNot : undefined} onOpenChange={setShowHizliNot}/>}
+            <HizliArama data={viewData} setActive={setActive} hideFab={isDesktop} open={isDesktop ? showHizliAra : undefined} onOpenChange={setShowHizliAra}/>
           </>
         )}
 
@@ -700,8 +707,9 @@ export default function App() {
         <style>{CSS}</style>
         <div style={{ display:"flex", minHeight:"100vh", background:T.bg }}>
           {/* Sol menü */}
-          <aside style={{ width:272, flexShrink:0, position:"sticky", top:0, height:"100vh", overflow:"hidden",
-            background:sideBg, borderRight:`1px solid ${T.border}`, display:"flex", flexDirection:"column", padding:"18px 14px" }}>
+          <aside style={{ width: isCompactWide ? 236 : 272, flexShrink:0, position:"sticky", top:0, height:"100vh", overflow:"hidden",
+            background:sideBg, borderRight:`1px solid ${T.border}`, display:"flex", flexDirection:"column",
+            padding:"calc(18px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))" }}>
             <div style={{ padding:"2px 6px 18px" }}><Logo compact/></div>
             <nav className="side-nav" style={{ flex:1, minHeight:0, overflowY:"auto", display:"flex", flexDirection:"column", gap:14, paddingRight:2 }}>
               {DESKTOP_MENU.map(g => {
@@ -737,12 +745,37 @@ export default function App() {
 
           {/* İçerik */}
           <main style={{ flex:1, minWidth:0, display:"flex", flexDirection:"column" }}>
-            <header style={{ position:"sticky", top:0, zIndex:90, display:"flex", alignItems:"center", gap:12, padding:"14px 32px",
+            <header style={{ position:"sticky", top:0, zIndex:90, display:"flex", alignItems:"center", gap:12,
+              padding: `calc(14px + env(safe-area-inset-top)) calc(${isCompactWide ? 20 : 32}px + env(safe-area-inset-right)) 14px ${isCompactWide ? 20 : 32}px`,
               background: T.flat ? T.bg : currentTheme.isDark ? "rgba(10,10,14,0.8)" : "rgba(255,255,255,0.88)", backdropFilter: T.flat ? "none" : "blur(20px)",
               borderBottom:`1px solid ${T.border}` }}>
-              <div style={{ flex:1, minWidth:0, fontSize:13, color:T.text3, fontWeight:500 }}>{new Date().toLocaleDateString("tr-TR",{ weekday:"long", day:"numeric", month:"long", year:"numeric" })}</div>
-              {studioName && <div style={{ fontSize:15, fontWeight:600, color:T.text, letterSpacing:"-0.01em", whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis", maxWidth:"40%" }}>{studioName}</div>}
-              <div style={{ flex:1, display:"flex", justifyContent:"flex-end", gap:8 }}>
+              {/* Dikey iPad'de yer dar: tarih yerine (sayfa başında zaten yazıyor) stüdyo adı solda */}
+              {isCompactWide
+                ? <div style={{ flex:1, minWidth:0, fontSize:15, fontWeight:600, color:T.text, letterSpacing:"-0.01em", whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>{studioName}</div>
+                : <div style={{ flex:1, minWidth:0, fontSize:13, color:T.text3, fontWeight:500, whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>{new Date().toLocaleDateString("tr-TR",{ weekday:"long", day:"numeric", month:"long", year:"numeric" })}</div>}
+              {studioName && !isCompactWide && <div style={{ fontSize:15, fontWeight:600, color:T.text, letterSpacing:"-0.01em", whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis", maxWidth:"40%" }}>{studioName}</div>}
+              <div style={{ flex: isCompactWide ? "0 0 auto" : 1, display:"flex", justifyContent:"flex-end", gap:8 }}>
+                <button onClick={()=>setShowHizliAra(true)} title="Hızlı arama" aria-label="Hızlı arama"
+                  style={{ background:T.card2, border:`1px solid ${T.border}`, borderRadius:99, width:38, height:38,
+                    display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer" }}>
+                  <Ic n="search" s={17} c={T.text2}/>
+                </button>
+                {isAdmin && (
+                  <button onClick={()=>setShowHizliNot(true)} title="Hızlı not" aria-label="Hızlı not"
+                    style={{ background:T.card2, border:`1px solid ${T.border}`, borderRadius:99, width:38, height:38,
+                      display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer" }}>
+                    <Ic n="pen" s={16} c={T.text2}/>
+                  </button>
+                )}
+                {isAdmin && (
+                  <button onClick={()=>{ if (active !== "sesliasistan") haptic.selection(); setActive("sesliasistan"); }} title="Sesli randevu" aria-label="Sesli randevu"
+                    style={{ background:T.gold, border:"none", borderRadius:99, height:38, padding:"0 14px 0 12px", display:"flex", alignItems:"center", gap:7,
+                      color:T.onAccent || "#FFFFFF", fontSize:13, fontWeight:700, cursor:"pointer",
+                      boxShadow: active === "sesliasistan" ? `0 0 0 3px ${T.gold}40` : "none" }}>
+                    <Ic n="mic" s={16} c={T.onAccent || "#FFFFFF"}/>
+                    <span>Sesli</span>
+                  </button>
+                )}
                 <button onClick={()=> hasInbox ? setShowBildirim(true) : setActive("hatirlatici")} title="Bildirimler" aria-label="Bildirimler"
                   style={{ background:T.card2, border:`1px solid ${T.border}`, borderRadius:99, width:38, height:38,
                     display:"flex", alignItems:"center", justifyContent:"center", position:"relative", cursor:"pointer" }}>
@@ -756,7 +789,8 @@ export default function App() {
                 </button>
               </div>
             </header>
-            <div style={{ flex:1, width:"100%", maxWidth:1180, margin:"0 auto", padding:"24px 16px 48px" }}>
+            <div style={{ flex:1, width:"100%", maxWidth:1180, margin:"0 auto",
+              padding:`24px calc(${isCompactWide ? 20 : 16}px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) ${isCompactWide ? 20 : 16}px` }}>
               {(active === "dashboard" || planHasFeature(plan, active)) && <FirstVisitTip id={active}/>}
               {SCREENS[active]||SCREENS.dashboard}
             </div>

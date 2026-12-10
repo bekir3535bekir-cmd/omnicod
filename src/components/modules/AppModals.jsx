@@ -10,8 +10,11 @@ import { resetTrial } from "../../services/plan";
 import { printHtml } from "../../services/printHtml";
 
 
-export const HizliNot = ({ data, setData }) => {
-  const [open, setOpen] = useState(false);
+// hideFab: geniş düzende (iPad / bilgisayar) düğme üst çubukta durur; açılma durumu dışarıdan (open / onOpenChange) yönetilir
+export const HizliNot = ({ data, setData, hideFab = false, open: openProp, onOpenChange }) => {
+  const [openState, setOpenState] = useState(false);
+  const open = openProp ?? openState;
+  const setOpen = v => { setOpenState(v); onOpenChange && onOpenChange(v); };
   const [text, setText] = useState("");
   const [tag,  setTag]  = useState("genel");
   const TAGS = [
@@ -40,14 +43,14 @@ export const HizliNot = ({ data, setData }) => {
   return (
     <>
       {/* Floating buton */}
-      <button className="fab" onClick={()=>setOpen(true)} aria-label="Hızlı not"
+      {!hideFab && <button className="fab" onClick={()=>setOpen(true)} aria-label="Hızlı not"
         style={{ position:"fixed", bottom:"var(--fab-bottom-1, calc(90px + env(safe-area-inset-bottom)))", right:"var(--fab-right, max(16px, calc(50% - 200px)))", zIndex:80,
           width:50, height:50, borderRadius:99,
           background: T.gold,
           border:"none", boxShadow: T.flat ? "0 4px 14px rgba(0,0,0,0.4)" : `0 4px 20px ${T.gold}50`,
           display:"flex", alignItems:"center", justifyContent:"center" }}>
         <Ic n="pen" s={20} c={T.onAccent || "#FFFFFF"}/>
-      </button>
+      </button>}
       {open && (
         <BottomSheet title="Hızlı Not" onClose={()=>setOpen(false)}>
           <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
@@ -83,8 +86,10 @@ export const HizliNot = ({ data, setData }) => {
 // HIZLI ARAMA (Global Floating)
 // ════════════════════════════════════════════════
 
-export const HizliArama = ({ data, setActive }) => {
-  const [open,  setOpen]  = useState(false);
+export const HizliArama = ({ data, setActive, hideFab = false, open: openProp, onOpenChange }) => {
+  const [openState, setOpenState] = useState(false);
+  const open = openProp ?? openState;
+  const setOpen = v => { setOpenState(v); onOpenChange && onOpenChange(v); };
   const [query, setQuery] = useState("");
   const q = query.toLowerCase().trim();
   const results = q.length < 2 ? [] : [
@@ -100,14 +105,14 @@ export const HizliArama = ({ data, setActive }) => {
 
   return (
     <>
-      <button className="fab" onClick={()=>setOpen(true)} aria-label="Hızlı arama"
+      {!hideFab && <button className="fab" onClick={()=>setOpen(true)} aria-label="Hızlı arama"
         style={{ position:"fixed", bottom:"var(--fab-bottom-2, calc(148px + env(safe-area-inset-bottom)))", right:"var(--fab-right, max(16px, calc(50% - 200px)))", zIndex:80,
           width:50, height:50, borderRadius:99,
           background:T.card2, border:`1px solid ${T.border}`,
           boxShadow: "0 4px 16px rgba(0,0,0,0.3)",
           display:"flex", alignItems:"center", justifyContent:"center" }}>
         <Ic n="search" s={20} c={T.text}/>
-      </button>
+      </button>}
       {open && (
         <BottomSheet title="Hızlı Arama" onClose={()=>{ setOpen(false); setQuery(""); }}>
           <div style={{ display:"flex", flexDirection:"column", gap:12 }}>

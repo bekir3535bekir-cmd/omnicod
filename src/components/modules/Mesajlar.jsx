@@ -91,7 +91,7 @@ export const Mesajlar = ({ data, setData, role }) => {
   };
 
   if(sel) return (
-    <div style={{ position:"fixed", inset:0, background:T.bg, zIndex:150, display:"flex", flexDirection:"column", maxWidth:430, margin:"0 auto" }}>
+    <div style={{ position:"fixed", inset:0, background:T.bg, zIndex:150, display:"flex", flexDirection:"column" }}>
       <div style={{ padding:"54px 16px 14px", background:T.surface, borderBottom:`1px solid ${T.border}`,
         display:"flex", gap:12, alignItems:"center" }}>
         <button onClick={()=>setSel(null)} style={{ background:T.card2, border:`1px solid ${T.border}`, borderRadius:99, width:36, height:36, display:"flex", alignItems:"center", justifyContent:"center" }}>

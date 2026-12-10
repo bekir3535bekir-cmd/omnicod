@@ -37,6 +37,13 @@ const CSS = `
   .ls-title { text-align: center; }
   .ls-side { justify-content: flex-start; padding: 28px 20px calc(36px + env(safe-area-inset-bottom)); }
 }
+/* Dikey iPad: fotoğraf daha büyük kart (yazısıyla), form kalan alanın ortasında — alt yarı boş kalmasın */
+@media (min-width: 700px) and (max-width: 860px) {
+  .ls-photo { flex: none; height: 42vh; min-height: 340px; max-height: 560px; margin: calc(14px + env(safe-area-inset-top)) 14px 0; border-radius: 22px; background-position: center 35%; }
+  .ls-cap { display: block !important; left: 32px; bottom: 30px; }
+  .ls-side { flex: 1 1 auto; justify-content: center; padding: 36px 32px calc(40px + env(safe-area-inset-bottom)); }
+  .ls-form { max-width: 420px; }
+}
 `;
 
 // Kamera diyaframı (STÜDYOM simgesi): kanatlar ara sıra açılıp kapanır; parlama yok

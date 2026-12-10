@@ -78,9 +78,12 @@ export const MoreMenu = ({ data, setActive, darkMode, setDarkMode, role, plan, o
     { key: "nordic",   name: "Nordic", sub: "Açık, beyaz",   icon: "", primary: "#2563EB", bg: "#FFFFFF" },
   ];
 
+  // Geniş düzende (iPad / bilgisayar) modüller zaten sol menüde; burada yalnızca plan ve ayarlar gösterilir
+  const wide = typeof document !== "undefined" && document.documentElement.classList.contains("desktop");
+  const showModules = isAdmin && !wide;
   return (
   <div className="fade-in">
-    <PageHeader title={isAdmin ? "Diğer Modüller" : "Ayarlar"} sub={isAdmin ? "Tüm stüdyo araçları" : "Tema, şifre ve hesap"}/>
+    <PageHeader title={showModules ? "Diğer Modüller" : "Ayarlar"} sub={showModules ? "Tüm stüdyo araçları" : isAdmin ? "Plan, tema, şifre ve hesap" : "Tema, şifre ve hesap"}/>
     <div style={{ padding:"0 20px" }}>
 
       {/* Plan Yönetim Kartı */}
@@ -97,7 +100,7 @@ export const MoreMenu = ({ data, setActive, darkMode, setDarkMode, role, plan, o
         <span style={{ fontSize:12, color:isPro?T.goldL:isTrial?T.blueL:T.goldL, fontWeight:600 }}>{isPro?"Yönet →":isTrial?"İncele →":"Planlar →"}</span>
       </Card>}
 
-      {isAdmin && MORE_ORDER.map(id => ({ id, ...MODULES[id] })).map(it=>(
+      {showModules && MORE_ORDER.map(id => ({ id, ...MODULES[id] })).map(it=>(
         <Card key={it.id} onClick={()=>setActive(it.id)} style={{ marginBottom:10, display:"flex", gap:14, alignItems:"center", padding:16 }}>
           <div style={{ background: T.flat ? T.card2 : it.color+"1A", borderRadius:14, padding:12, flexShrink:0 }}>
             <Ic n={it.icon} s={22} c={it.color}/>

@@ -722,7 +722,7 @@ const CekimGunuModu = ({ apt, data, onClose, onComplete }) => {
 
   return (
     <div style={{ position:"fixed", inset:0, background:T.bg, zIndex:300,
-      display:"flex", flexDirection:"column", maxWidth:430, margin:"0 auto" }}>
+      display:"flex", flexDirection:"column" }}>
 
       {/* Header */}
       <div style={{ background:T.surface, borderBottom:`1px solid ${T.border}`,

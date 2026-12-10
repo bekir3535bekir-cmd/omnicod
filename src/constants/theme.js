@@ -106,16 +106,17 @@ input,textarea,select { outline:none; background:transparent; color:${theme.text
 select option { background-color: ${theme.isDark ? "#111827" : "#FFFFFF"} !important; color: ${theme.text} !important; padding: 10px 14px; }
 button { cursor:pointer; border:none; background:transparent; }
 .num { font-family:'DM Sans',-apple-system,sans-serif; font-variant-numeric:tabular-nums; }
-@media (max-width: 860px) { input, textarea, select { font-size: 16px !important; } }
+@media (max-width: 860px), (pointer: coarse) { input, textarea, select { font-size: 16px !important; } }
 /* HIG: dokunma alanı en az 44x44 — görünüş değişmez, yalnızca dokunulabilir alan genişler.
    Yalnızca içinde başka düğme olmayan <button>'larda (iç düğmelerin üstünü kapatmasın diye) */
-@media (max-width: 860px) {
+@media (max-width: 860px), (pointer: coarse) {
   button:not(:has(button)) { position: relative; }
   button:not(:has(button))::after { content: ""; position: absolute; top: 50%; left: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
 }
 .fab { transition: transform 0.25s cubic-bezier(.16,1,.3,1), opacity 0.2s ease; }
 body.fab-hidden .fab { transform: translateY(160px); opacity: 0; pointer-events: none; }
-@media (max-width: 860px) {
+/* Alttan açılan sayfa yalnızca telefonda; iPad ve bilgisayarda ortada pencere */
+@media (max-width: 699px) {
   .bs-wrap { align-items: flex-end !important; padding: 0 !important; }
   .bs-box { max-width: none !important; border-radius: 20px 20px 0 0 !important; max-height: 92vh !important; padding-bottom: env(safe-area-inset-bottom); animation: slideUp 0.35s cubic-bezier(.16,1,.3,1) !important; }
   .bs-grab { display: flex !important; }
