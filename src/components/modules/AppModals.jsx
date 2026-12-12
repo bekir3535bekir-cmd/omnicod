@@ -44,7 +44,7 @@ export const HizliNot = ({ data, setData, hideFab = false, open: openProp, onOpe
     <>
       {/* Floating buton */}
       {!hideFab && <button className="fab" onClick={()=>setOpen(true)} aria-label="Hızlı not"
-        style={{ position:"fixed", bottom:"var(--fab-bottom-1, calc(90px + env(safe-area-inset-bottom)))", right:"var(--fab-right, max(16px, calc(50% - 200px)))", zIndex:80,
+        style={{ position:"fixed", bottom:"var(--fab-bottom-1, calc(90px + env(safe-area-inset-bottom)))", right:"var(--fab-right, max(16px, env(safe-area-inset-right)))", zIndex:80,
           width:50, height:50, borderRadius:99,
           background: T.gold,
           border:"none", boxShadow: T.flat ? "0 4px 14px rgba(0,0,0,0.4)" : `0 4px 20px ${T.gold}50`,
@@ -106,7 +106,7 @@ export const HizliArama = ({ data, setActive, hideFab = false, open: openProp, o
   return (
     <>
       {!hideFab && <button className="fab" onClick={()=>setOpen(true)} aria-label="Hızlı arama"
-        style={{ position:"fixed", bottom:"var(--fab-bottom-2, calc(148px + env(safe-area-inset-bottom)))", right:"var(--fab-right, max(16px, calc(50% - 200px)))", zIndex:80,
+        style={{ position:"fixed", bottom:"var(--fab-bottom-2, calc(148px + env(safe-area-inset-bottom)))", right:"var(--fab-right, max(16px, env(safe-area-inset-right)))", zIndex:80,
           width:50, height:50, borderRadius:99,
           background:T.card2, border:`1px solid ${T.border}`,
           boxShadow: "0 4px 16px rgba(0,0,0,0.3)",

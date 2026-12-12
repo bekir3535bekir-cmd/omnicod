@@ -832,24 +832,25 @@ export const Dashboard = ({ data, setData, setActive, role, plan, staffId }) => 
           border: `1px solid ${T.border}`,
           position: "relative"
         }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <span style={{ fontSize: 12, fontWeight: 700, color: T.goldL, textTransform: "uppercase", letterSpacing: "0.5px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, marginBottom: 10 }}>
+            {/* Dar ekranda etiket alt satıra iner; yazılar kendi içinde bölünmez */}
+            <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "4px 8px", minWidth: 0 }}>
+              <span style={{ fontSize: 12, fontWeight: 700, color: T.goldL, textTransform: "uppercase", letterSpacing: "0.5px", whiteSpace: "nowrap" }}>
                 Çekim İpucu & Teknik
               </span>
-              <span style={{ fontSize: 10, color: T.text3, background: "rgba(255,255,255,0.06)", padding: "2px 6px", borderRadius: 6 }}>
+              <span style={{ fontSize: 10, color: T.text3, background: "rgba(255,255,255,0.06)", padding: "2px 6px", borderRadius: 6, whiteSpace: "nowrap" }}>
                 {currentTip.category}
               </span>
             </div>
 
             <button
               onClick={() => setTipOffset(prev => prev + 1)}
-              style={{ minHeight: 44,
+              style={{ minHeight: 34, flexShrink: 0, whiteSpace: "nowrap",
                 background: "rgba(255,255,255,0.06)",
                 border: "1px solid rgba(255,255,255,0.12)",
                 color: T.text2,
                 borderRadius: 8,
-                padding: "4px 8px",
+                padding: "6px 12px",
                 fontSize: 11,
                 cursor: "pointer",
                 display: "flex",
