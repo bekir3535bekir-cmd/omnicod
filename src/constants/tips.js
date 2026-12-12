@@ -10,7 +10,7 @@ export const TIPS = {
     points: [
       "Bu ayki ciro, bekleyen tahsilat ve teslimler, sıradaki çekimler burada.",
       "Kartlara dokunarak ilgili ekrana geçebilirsiniz.",
-      "Sağ alttaki kalemle hızlı not alır, büyüteçle her şeyi ararsınız.",
+      "Kalem simgesiyle hızlı not alır, büyüteçle her şeyi ararsınız.",
     ],
   },
   ajanda: {
@@ -136,7 +136,7 @@ export const TIPS = {
     title: "Not Defteri",
     text: "Aklınıza gelenleri etiketleyerek not alırsınız.",
     points: [
-      "Sağ alttaki kalem simgesiyle her ekrandan hızlıca not ekleyebilirsiniz.",
+      "Kalem simgesiyle her ekrandan hızlıca not ekleyebilirsiniz.",
     ],
   },
   altinsaat: {

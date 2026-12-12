@@ -707,7 +707,7 @@ export default function App() {
         <style>{CSS}</style>
         <div style={{ display:"flex", minHeight:"100vh", background:T.bg }}>
           {/* Sol menü */}
-          <aside style={{ width: isCompactWide ? 236 : 272, flexShrink:0, position:"sticky", top:0, height:"100vh", overflow:"hidden",
+          <aside style={{ width: isCompactWide ? 256 : 272, flexShrink:0, position:"sticky", top:0, height:"100vh", overflow:"hidden",
             background:sideBg, borderRight:`1px solid ${T.border}`, display:"flex", flexDirection:"column",
             padding:"calc(18px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))" }}>
             <div style={{ padding:"2px 6px 18px" }}><Logo compact/></div>
